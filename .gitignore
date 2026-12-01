@@ -1,0 +1,52 @@
+# secrets — never commit (hackathon rule: zero .env files in repo)
+.env*
+
+# dependencies
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+
+# next.js / build
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# vercel
+.vercel
+
+# supabase local
+supabase/.temp/
+supabase/.branches/
+
+# logs / debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# testing
+coverage/
+
+# os / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# local claude settings
+.claude/settings.local.json
+
+# misc
+*.pem
+
+# source archives / local artifacts
+*.zip
+/*.pdf
+/*.png
+/ARCHITECTURE_DIAGRAM.html
