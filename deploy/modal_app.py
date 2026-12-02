@@ -45,7 +45,8 @@ app = modal.App("milepay")
     secrets=[modal.Secret.from_dict(SERVER)],
     cpu=2,
     memory=4096,
-    min_containers=1,
+    min_containers=0,       # scale to zero: no cost while idle, ~10-20 s cold start
+    scaledown_window=300,   # stay warm 5 min after the last request
     timeout=3600,
 )
 @modal.concurrent(max_inputs=200)
