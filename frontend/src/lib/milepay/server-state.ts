@@ -43,14 +43,23 @@ const rest = (path: string, init: RequestInit = {}) =>
     headers: { apikey: SECRET, Authorization: `Bearer ${SECRET}`, "Content-Type": "application/json", ...(init.headers || {}) },
   });
 
+// The database is stored as an exact JSON string: jsonb would reorder object keys and break the
+// SHA-256 hashes, which are computed over the exact serialisation.
 async function load(): Promise<{ db: MilePayDB; rev: number }> {
   const r = await rest("mp_state?id=eq.1&select=db,rev");
   if (!r.ok) throw new HttpError(503, "Database unavailable");
-  const rows = (await r.json()) as { db: MilePayDB; rev: number }[];
-  if (rows[0]) return rows[0];
+  const rows = (await r.json()) as { db: MilePayDB | string; rev: number }[];
+  const row = rows[0];
+  if (row && typeof row.db === "string") return { db: JSON.parse(row.db) as MilePayDB, rev: row.rev };
   const db = createSeed(Date.now());
-  const ins = await rest("mp_state", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates" }, body: JSON.stringify({ id: 1, db, rev: 1 }) });
-  if (!ins.ok) throw new HttpError(503, "Database unavailable");
+  if (row) {
+    // Older row stored as jsonb: replace it with a fresh, exactly-serialised seed.
+    await rest(`mp_state?id=eq.1&rev=eq.${row.rev}`, { method: "PATCH", body: JSON.stringify({ db: JSON.stringify(db), rev: row.rev + 1 }) });
+  } else {
+    const ins = await rest("mp_state", { method: "POST", headers: { Prefer: "resolution=ignore-duplicates" }, body: JSON.stringify({ id: 1, db: JSON.stringify(db), rev: 1 }) });
+    if (!ins.ok) throw new HttpError(503, "Database unavailable");
+  }
+  await mirror(db, 0);
   return load();
 }
 
@@ -58,7 +67,7 @@ async function save(db: MilePayDB, rev: number): Promise<boolean> {
   const r = await rest(`mp_state?id=eq.1&rev=eq.${rev}`, {
     method: "PATCH",
     headers: { Prefer: "return=representation" },
-    body: JSON.stringify({ db, rev: rev + 1, updated_at: new Date().toISOString() }),
+    body: JSON.stringify({ db: JSON.stringify(db), rev: rev + 1, updated_at: new Date().toISOString() }),
   });
   if (!r.ok) throw new HttpError(503, "Database unavailable");
   return ((await r.json()) as unknown[]).length === 1;
@@ -173,7 +182,7 @@ export async function handle(auth: AuthUser, op: Op): Promise<{ result: ApiResul
     } else if (op.op === "reset") {
       if (!DEMO_EMAIL.test(auth.email)) throw new HttpError(403, "Only demo accounts can reset the demo");
       const fresh = createSeed(Date.now());
-      await rest("mp_state?id=eq.1", { method: "PATCH", body: JSON.stringify({ db: fresh, rev: rev + 1, updated_at: new Date().toISOString() }) });
+      await rest("mp_state?id=eq.1", { method: "PATCH", body: JSON.stringify({ db: JSON.stringify(fresh), rev: rev + 1, updated_at: new Date().toISOString() }) });
       await mirror(fresh, 0);
       const meNow = Object.values(fresh.users).find((u) => u.email === auth.email) ?? null;
       return { result: { ok: true, note: "Demo data reset" }, snapshot: snap(fresh, meNow, await dbChain()) };
