@@ -160,8 +160,9 @@ const MENU_LABEL = "px-2 pt-2 pb-1 text-[12px] leading-4 font-medium text-hp-mut
 export function AccountMenu({ user, variant = "avatar" }: { user: User; variant?: "avatar" | "row" }) {
   const router = useRouter();
   const [confirmReset, setConfirmReset] = useState(false);
-  const switchTo = (id: string) => {
-    if (signInAs(id).ok) router.push(routes.dashboard);
+  const switchTo = async (id: string) => {
+    await signOut();
+    if ((await signInAs(id)).ok) router.push(routes.dashboard);
   };
   return (
     <>
