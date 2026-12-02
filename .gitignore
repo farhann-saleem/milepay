@@ -50,3 +50,6 @@ Thumbs.db
 /*.pdf
 /*.png
 /ARCHITECTURE_DIAGRAM.html
+
+# Google OAuth client secret: never commit
+client_secret*.json
