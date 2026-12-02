@@ -11,7 +11,8 @@ export async function createCheckout(opts: { email: string; userId: string; succ
     headers: { Authorization: `Bearer ${process.env.POLAR_ACCESS_TOKEN}`, "Content-Type": "application/json" },
     body: JSON.stringify({
       products: [process.env.POLAR_PRODUCT_ID],
-      customer_email: opts.email,
+      // Demo accounts use reserved .example addresses, which Polar rejects: the payer types theirs instead.
+      ...(/\.example$/i.test(opts.email) ? {} : { customer_email: opts.email }),
       external_customer_id: opts.userId,
       metadata: { milepay_email: opts.email },
       success_url: opts.successUrl,
