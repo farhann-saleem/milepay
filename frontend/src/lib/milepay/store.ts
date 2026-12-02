@@ -406,3 +406,16 @@ export function markInboxRead() {
   });
   void send({ op: "inboxRead" });
 }
+
+/** Open Polar checkout for MilePay Pro (the server creates it for the signed-in user). */
+export async function startProCheckout(): Promise<{ ok: boolean; note?: string }> {
+  const { accessToken } = await import("./remote");
+  const token = await accessToken();
+  if (!token) return { ok: false, note: "Sign in first" };
+  type Reply = { ok: boolean; url?: string; note?: string };
+  const r: Reply = await fetch("/api/polar/checkout", { method: "POST", headers: { Authorization: `Bearer ${token}` } })
+    .then((x) => x.json() as Promise<Reply>)
+    .catch((): Reply => ({ ok: false, note: "Can't reach the server" }));
+  if (r.ok && r.url) window.location.assign(r.url);
+  return r;
+}

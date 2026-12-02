@@ -49,6 +49,8 @@ export interface Person {
 
 export interface User {
   id: string;
+  /** MilePay subscription, set only by the signed Polar webhook. */
+  plan?: "free" | "pro";
   name: string;
   email: string;
   role: Role;

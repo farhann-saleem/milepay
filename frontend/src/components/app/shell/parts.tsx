@@ -15,7 +15,7 @@ import { DEMO_ACCOUNTS } from "@/lib/milepay/seed";
 
 /** The few demo accounts offered in the switch menu (same as /signin), plus the current one. */
 const SWITCH_IDS = ["ak", "es", "nm", "cc"];
-import { markInboxRead, resetDemo, signInAs, signOut } from "@/lib/milepay/store";
+import { markInboxRead, resetDemo, signInAs, signOut, startProCheckout } from "@/lib/milepay/store";
 import type { Platform, User } from "@/lib/milepay/types";
 import { Avatar } from "../Avatar";
 import { Button } from "../Button";
@@ -177,6 +177,7 @@ export function AccountMenu({ user, variant = "avatar" }: { user: User; variant?
               <span className="truncate text-[14px] leading-5 font-semibold text-(--u-ink)">{user.name}</span>
               <span className="truncate text-[12px] leading-4 text-(--u-muted)">
                 {ROLE_LABEL[user.role]}
+                {user.plan === "pro" ? " · Pro" : ""}
                 {user.demo ? " · demo" : ""}
               </span>
             </span>
@@ -200,6 +201,7 @@ export function AccountMenu({ user, variant = "avatar" }: { user: User; variant?
                   <p className="m-0 truncate text-[14px] leading-5 font-medium text-hp-ink">{user.name}</p>
                   <p className="m-0 truncate text-[12px] leading-4 text-hp-muted">
                     {ROLE_LABEL[user.role]}
+                    {user.plan === "pro" ? " · Pro" : ""}
                     {user.demo ? " · demo account" : ""}
                   </p>
                 </div>
@@ -230,6 +232,18 @@ export function AccountMenu({ user, variant = "avatar" }: { user: User; variant?
                   </Menu.Positioner>
                 </Menu.Portal>
               </Menu.SubmenuRoot>
+              <Menu.Item
+                className={MENU_ITEM}
+                disabled={user.plan === "pro"}
+                onClick={async () => {
+                  const r = await startProCheckout();
+                  if (!r.ok) window.alert(r.note || "Checkout failed");
+                }}
+              >
+                <PlusIcon />
+                <span className="flex-1">{user.plan === "pro" ? "MilePay Pro · active" : "Upgrade to Pro"}</span>
+                {user.plan === "pro" ? null : <span className="text-[12px] text-hp-muted">$9/mo</span>}
+              </Menu.Item>
               <Menu.Item className={MENU_ITEM} onClick={() => setConfirmReset(true)}>
                 <RefreshIcon />
                 Reset demo data

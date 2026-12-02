@@ -245,3 +245,17 @@ function snap(db: MilePayDB, me: User | null, chainFromDb: Snapshot["dbChain"]):
     dbChain: chainFromDb,
   };
 }
+
+/** Called by the signed Polar webhook: switch an account's plan. */
+export async function setPlan(email: string, plan: "free" | "pro", source: string) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const { db, rev } = await load();
+    const u = Object.values(db.users).find((x) => x.email === email);
+    if (!u) return false;
+    if (u.plan === plan) return true;
+    u.plan = plan;
+    db.requests.push({ id: ++db.seq, at: new Date().toISOString(), actor: "polar", method: "POST", path: "/api/polar/webhook", status: 202, code: plan, stop: 6, ms: 0, note: `${source}: ${u.name} is now ${plan === "pro" ? "MilePay Pro" : "on the free plan"}` } as MilePayDB["requests"][number]);
+    if (await save(db, rev)) return true;
+  }
+  return false;
+}
