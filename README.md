@@ -9,8 +9,10 @@ Think of it like Daraz holding your money until the parcel arrives — MilePay d
 
 - **Event:** IntraTech 3.0 — Web Design & Development (Vibe Coding Edition 2026).
 - **Problem chosen:** #2 — *PSEB Freelancer & Micro-Agency Milestone Escrow & Tax Ledger* (FinTech).
-- **Stack:** Next.js on Vercel · Supabase (Postgres, Auth, RLS, Storage). Freemium tiers only.
-- **Live demo:** _see the deployment link in the submission_ · `/architecture` page included.
+- **Stack:** Next.js (App Router) · Supabase Auth + Postgres · hosted on Modal (Vercel as second host). Freemium tiers only.
+- **Live app:** **https://farhansaleem-342-g--milepay-web.us-east.modal.run** · `/architecture` shows the stack and live request feed.
+- **Demo accounts:** the buttons on `/signin` (password for all: `MilePay-Demo-2026`).
+- **Team setup:** see [TEAM_SETUP.md](TEAM_SETUP.md).
 
 ---
 
@@ -82,17 +84,24 @@ Draft ─(client funds)→ Funded ─(contractor submits)→ Submitted ─(clien
 ## 5. Repository layout
 
 ```
-intra-tech/            ← repo root (github.com/farhann-saleem/milepay)
-├── frontend/          ← Day 1 UI: static site (HTML + CSS + JS), in-browser demo backend
-│   ├── index.html
-│   ├── pages/         ← auth, home, contract, milestone, ledger, system (/architecture)
-│   └── ...
-├── backend/           ← Day 2: real Supabase schema, state machine, tax functions
-├── README.md          ← this file (P1)
-└── ARCHITECTURE.md    ← stack, API, security (P2)
+intra-tech/                    ← repo root (github.com/farhann-saleem/milepay)
+├── frontend/                  ← the app (Next.js). Deploy root for Vercel and Modal.
+│   ├── src/app/               ← pages: landing, /signin, /signup, /dashboard, /milestones, /ledger, /architecture …
+│   ├── src/app/api/mp/        ← THE backend: verifies the Supabase session, runs the engine on the server
+│   ├── src/app/api/signup/    ← creates confirmed Supabase Auth accounts (secret key stays on the server)
+│   ├── src/lib/milepay/       ← engine (state machine, tax, hash chain), store, selectors, hooks
+│   └── .env.example           ← the variables you need (no values)
+├── backend/
+│   ├── supabase/migrations/002_app_state.sql  ← what the live app uses (state + insert-only ledger)
+│   ├── supabase/migrations/001_schema.sql     ← full relational design (tables + RLS + SQL state machine)
+│   └── scripts/seed-demo-auth.mjs             ← creates the demo logins
+├── deploy/modal_app.py        ← one-command deploy to Modal
+├── README.md                  ← this file
+├── ARCHITECTURE.md            ← stack, API, security
+└── TEAM_SETUP.md              ← how a teammate clones, runs, pushes and deploys
 ```
 
-**Day 1 is frontend only.** The database, state machine and tax logic are implemented for real on Day 2. The Day-1 site ships a complete, interactive prototype whose in-browser "server" enforces the same rules the real backend will.
+**How a request flows:** browser → Supabase Auth (JWT) → `POST /api/mp` → the server verifies the JWT with Supabase, finds your account, runs the engine (role guard → visibility → state machine → tax → hash-chained ledger), saves to Postgres, copies the ledger event into the insert-only `mp_ledger` table, and returns **only your rows**. The browser runs the same rules locally for an instant screen, but the server's answer always wins.
 
 ---
 

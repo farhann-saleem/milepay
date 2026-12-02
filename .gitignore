@@ -53,3 +53,4 @@ Thumbs.db
 
 # Google OAuth client secret: never commit
 client_secret*.json
+!.env.example
