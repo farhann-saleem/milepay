@@ -1,0 +1,55 @@
+/* Hand-written: cal.com's build used untinted xs/sm/xl shadows (shadow-color utilities like
+   shadow-primary/24 don't recolor them). Newer Tailwind tints them, so pin the originals.
+   Unlayered so they win over Tailwind's generated utilities. */
+.shadow-xs,
+.shadow-xs\/5 {
+  --tw-shadow: var(--shadow-xs, 0 1px 2px 0 #0000000d);
+}
+.shadow-sm {
+  --tw-shadow: var(--shadow-sm, 0 1px 3px 0 #0000001a, 0 1px 2px -1px #0000001a);
+}
+.shadow-xl {
+  --tw-shadow: var(--shadow-xl, 0 20px 25px -5px #0000001a, 0 8px 10px -6px #0000001a);
+}
+
+/* In-page links (nav "How it works", "Tax ledger", FAQ…): land below the sticky nav, scroll smoothly. */
+html {
+  scroll-padding-top: 88px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Hero headline assets, OrionEdits style: a springy pop in (scale 0.4 to 1, 0.7s), staggered
+   0.15s, then a slow 3.2s float. Translate and scale never move the text around them. */
+@keyframes mp-tile-in {
+  from { opacity: 0; scale: 0.4; }
+  to { opacity: 1; scale: 1; }
+}
+@keyframes mp-tile-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -0.055em; }
+}
+.mp-tile {
+  animation:
+    mp-tile-in 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) var(--tile-delay, 0s) both,
+    mp-tile-float 3.2s ease-in-out calc(var(--tile-delay, 0s) + 0.9s) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-tile { animation: none; }
+}
+@keyframes mp-hop {
+  0%, 100% { translate: 0 0; scale: 1; }
+  40% { translate: 0 -0.12em; scale: 1.06; }
+  70% { translate: 0 0; scale: 0.97 1.03; }
+}
+
+/* Hero milestone box versions (Hero/boxes): the knitted coin jumps and spins once on release. */
+@keyframes mp-coin-jump {
+  0%, 100% { translate: 0 0; }
+  35% { translate: 0 -0.9em; }
+  60% { translate: 0 0.08em; }
+  80% { translate: 0 -0.15em; }
+}

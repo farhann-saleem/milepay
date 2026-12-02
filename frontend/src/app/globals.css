@@ -1,0 +1,14 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Design tokens (colors, fonts, shadows, easings, breakpoints: tablet 810px, desktop 1200px). */
+@import "../styles/theme.css";
+
+/* Custom utilities cal.com defined with @utility (page-measure, section-y, ...). */
+@import "../styles/utilities.css";
+
+/* cal.com's own CSS: light/dark variables, keyframes, demo classes. */
+@import "../styles/custom.css";
+
+/* Small hand-written fixes. */
+@import "../styles/overrides.css";

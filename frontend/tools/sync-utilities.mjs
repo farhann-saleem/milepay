@@ -1,0 +1,139 @@
+// Compare the utilities Tailwind generates for our components with cal.com's original CSS.
+//   node tools/sync-utilities.mjs          -> report
+//   node tools/sync-utilities.mjs --write  -> also (re)write src/styles/utilities.css
+// Classes used in src/ that Tailwind can't generate (cal.com's own @utility definitions, like
+// `page-measure`) are recreated as @utility blocks from the original compiled rules.
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import postcss from "postcss";
+import { transform } from "lightningcss";
+
+// Run CSS through the same minifier (lightningcss) Next uses, so formatting differences vanish.
+const TARGETS = { chrome: 111 << 16, safari: (16 << 16) | (4 << 8), firefox: 128 << 16 };
+const minify = (css) => transform({ filename: "x.css", code: Buffer.from(css), minify: true, targets: TARGETS }).code.toString();
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const ORIG = fs.readdirSync(path.join(ROOT, "../site/_site/_next/static/chunks"))
+  .filter((f) => f.endsWith(".css"))
+  .map((f) => path.join(ROOT, "../site/_site/_next/static/chunks", f))
+  .sort((a, b) => fs.statSync(b).size - fs.statSync(a).size)[0];
+const UTIL_FILE = path.join(ROOT, "src/styles/utilities.css");
+const TMP = path.join(ROOT, ".tw-check.css");
+const WRITE = process.argv.includes("--write");
+
+function build() {
+  execFileSync("npx", ["@tailwindcss/cli", "-i", "src/app/globals.css", "-o", TMP], { cwd: ROOT, stdio: "ignore" });
+  const css = minify(fs.readFileSync(TMP, "utf8"));
+  fs.unlinkSync(TMP);
+  return css;
+}
+
+// class token -> [{ wrappers: ["@media ..."], selector, decls }]
+function indexUtilities(css) {
+  const root = postcss.parse(css);
+  const map = new Map();
+  root.walkRules((rule) => {
+    // only rules inside @layer utilities (or unlayered rules in the original's utilities layer)
+    let p = rule.parent, inUtil = false;
+    const wrappers = [];
+    while (p && p.type !== "root") {
+      if (p.type === "atrule" && p.name === "layer") inUtil = p.params === "utilities";
+      else if (p.type === "atrule") wrappers.unshift(`@${p.name} ${p.params}`);
+      else if (p.type === "rule") wrappers.unshift(p.selector);
+      p = p.parent;
+    }
+    if (!inUtil) return;
+    for (const sel of rule.selectors) {
+      const m = sel.match(/^\.((?:\\.|[^\s.:#\[>+~,()\\])+(?:\\.|[^\s.#\[>+~,()])*?)(?=$|[\s.:#\[>+~,()]|::)/);
+      if (!m) continue;
+      const cls = m[1].replace(/\\(.)/g, "$1");
+      const decls0 = rule.nodes.filter((n) => n.type === "decl").map((d) => `${d.prop}:${d.value}${d.important ? "!important" : ""}`).join(";");
+      const decls = decls0.replace(/,\s+\)/g, ",)");
+      wrappers.forEach((w, i) => { wrappers[i] = w.replace(/^@media not all and \(width>=([^)]+)\)$/, "@media (width<$1)").replace(/^@container (\S+ )?not \(width>=([^)]+)\)$/, "@container $1(width<$2)"); });
+      if (!map.has(cls)) map.set(cls, []);
+      map.get(cls).push({ wrappers, selector: sel, decls, rule });
+    }
+  });
+  return map;
+}
+
+function usedClasses() {
+  const set = new Set();
+  const walk = (dir) => {
+    for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, f.name);
+      if (f.isDirectory()) walk(p);
+      else if (/\.(tsx?|jsx?)$/.test(f.name)) {
+        const src = fs.readFileSync(p, "utf8");
+        for (const m of src.matchAll(/className=(?:"([^"]*)"|\{`([^`]*)`\}|\{"([^"]*)"\})/g)) {
+          for (const c of (m[1] ?? m[2] ?? m[3]).split(/\s+/)) if (c && !c.includes("${")) set.add(c);
+        }
+        // class strings inside cn()/clsx()/arrays
+        for (const m of src.matchAll(/"([a-z!\-\[@*][^"\n]{1,400})"/g)) {
+          if (/(^|\s)(?:[a-z-]+:)*[a-z!@\[-]/.test(m[1]) && m[1].includes("-")) for (const c of m[1].split(/\s+/)) if (c) set.add(c);
+        }
+      }
+    }
+  };
+  walk(path.join(ROOT, "src"));
+  return set;
+}
+
+const orig = indexUtilities(minify(fs.readFileSync(ORIG, "utf8")));
+const used = usedClasses();
+
+function report(gen) {
+  const missing = [], differ = [];
+  for (const c of used) {
+    if (!orig.has(c)) continue; // not a class cal.com generated either (data attrs, plain words)
+    if (!gen.has(c)) { missing.push(c); continue; }
+    const a = orig.get(c).map((r) => r.wrappers.join(">") + "{" + r.decls + "}").sort().join("\n");
+    const b = gen.get(c).map((r) => r.wrappers.join(">") + "{" + r.decls + "}").sort().join("\n");
+    if (a !== b) differ.push({ c, a, b });
+  }
+  return { missing, differ };
+}
+
+let gen = indexUtilities(build());
+let { missing, differ } = report(gen);
+console.log(`used classes: ${used.size}  missing: ${missing.length}  different output: ${differ.length}`);
+
+if (WRITE && missing.length) {
+  // Base names (no variant prefix) become @utility blocks so variants like max-tablet: work on them.
+  const base = missing.filter((c) => !c.includes(":"));
+  const out = ["/* cal.com's custom utilities, recreated from the original compiled CSS.",
+    "   Generated by tools/sync-utilities.mjs - safe to edit by hand. */", ""];
+  for (const c of base.sort()) {
+    const rules = orig.get(c);
+    const lines = [`@utility ${c} {`];
+    for (const r of rules) {
+      const nestedSel = r.selector.replace(/^\.(?:\\.|[^\s.:#\[>+~,()\\])+/, "&");
+      const body = r.decls.split(/;(?![^(]*\))/).filter(Boolean).map((d) => `${d};`).join(" ");
+      let block = nestedSel === "&" ? body : `${nestedSel} { ${body} }`;
+      for (const w of [...r.wrappers].reverse()) block = `${w} { ${block} }`;
+      lines.push("  " + block);
+    }
+    lines.push("}", "");
+    out.push(...lines);
+  }
+  fs.writeFileSync(UTIL_FILE, out.join("\n"));
+  gen = indexUtilities(build());
+  ({ missing, differ } = report(gen));
+  // Anything still missing (variant combos Tailwind can't infer): copy compiled rules verbatim.
+  if (missing.length) {
+    const raw = ["", "/* Variant combinations copied verbatim from cal.com's compiled CSS. */", "@layer utilities {"];
+    for (const c of missing) for (const r of orig.get(c)) {
+      let block = r.rule.toString();
+      for (const w of [...r.wrappers].reverse()) block = `${w} { ${block} }`;
+      raw.push("  " + block);
+    }
+    raw.push("}");
+    fs.appendFileSync(UTIL_FILE, raw.join("\n") + "\n");
+    gen = indexUtilities(build());
+    ({ missing, differ } = report(gen));
+  }
+  console.log(`after write -> missing: ${missing.length}  different output: ${differ.length}`);
+}
+if (missing.length) console.log("MISSING:", missing.slice(0, 80).join("  "));
+for (const d of differ.slice(0, 40)) console.log(`\nDIFF ${d.c}\n  orig: ${d.a.slice(0, 300)}\n  ours: ${d.b.slice(0, 300)}`);

@@ -1,0 +1,49 @@
+/* The signed-in app's surface tokens (unfair.so's dashboard look, see docs/unfair-pattern.md).
+   Light: grey page #f4f4f4, white cards, #e8e8e8 hairlines, blue rgb(0,51,255).
+   Dark: the hp-* dark surfaces with the same structure; the blue is lifted so text and
+   numbers keep WCAG AA on the dark cards. Used as Tailwind arbitrary values: bg-(--u-card). */
+:root {
+  --u-page: #f4f4f4;
+  --u-card: #fff;
+  --u-plate: #f4f4f4;
+  --u-line: #e8e8e8;
+  --u-ink: #1a1a1a;
+  --u-body: #3d3d3d;
+  --u-muted: #6b6b6b;
+  --u-hover: rgb(0 0 0 / 0.035);
+  --u-active: #fff;
+  /* primary button fill / text on white */
+  --u-blue: rgb(0 51 255);
+  --u-blue-hover: rgb(0 41 214);
+  /* blue used as text, numbers, checks and links */
+  --u-blue-ink: rgb(0 51 255);
+  --u-blue-soft: #ebefff;
+  --u-dark: #1a1a1a;
+  --u-dark-ink: #fff;
+  --u-dark-muted: #a8a8a8;
+  --u-row-btn: #1a1a1a;
+  --u-row-btn-hover: #333;
+  --u-row-btn-ink: #fff;
+}
+
+.dark {
+  --u-page: #0f0f0f;
+  --u-card: #1a1a1a;
+  --u-plate: #141414;
+  --u-line: #2a2a2a;
+  --u-ink: #f2f2f2;
+  --u-body: #d4d4d4;
+  --u-muted: #a3a3a3;
+  --u-hover: rgb(255 255 255 / 0.04);
+  --u-active: #1f1f1f;
+  --u-blue: #2f54ff;
+  --u-blue-hover: #4a6aff;
+  --u-blue-ink: #91a4ff;
+  --u-blue-soft: rgb(120 145 255 / 0.16);
+  --u-dark: #262626;
+  --u-dark-ink: #fff;
+  --u-dark-muted: #b0b0b0;
+  --u-row-btn: #f2f2f2;
+  --u-row-btn-hover: #d9d9d9;
+  --u-row-btn-ink: #111;
+}
