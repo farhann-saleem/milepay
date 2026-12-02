@@ -7,11 +7,11 @@ export const DEMO_PASSWORD = "MilePay-Demo-2026"; // demo accounts only; public 
 
 let client: SupabaseClient | null = null;
 
-/** One Supabase client per tab. Sessions live in sessionStorage so two tabs can be two people. */
+/** One Supabase client. The session lives in localStorage so you stay signed in across tabs and reloads. */
 export function supabase(): SupabaseClient {
   if (!client) {
     client = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!, {
-      auth: { persistSession: true, autoRefreshToken: true, storage: window.sessionStorage, storageKey: "milepay-auth" },
+      auth: { persistSession: true, autoRefreshToken: true, storage: window.localStorage, storageKey: "milepay-auth" },
     });
   }
   return client;
