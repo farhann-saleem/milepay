@@ -31,6 +31,7 @@ export const people = {
   james: { name: "James Hart", first: "James", side: "Client", title: "Producer", company: "lumen", src: photo("james-lumen") },
   zara: { name: "Zara Malik", first: "Zara", side: "Client", title: "Brand manager", company: "karachi-threads", src: photo("zara-karachi-threads") },
   daniel: { name: "Daniel Brooks", first: "Daniel", side: "Client", title: "Head of content", company: "brightside", src: photo("daniel") },
+  elena: { name: "Elena Ruiz", first: "Elena", side: "Client", title: "Social media lead", company: "northwind", src: photo("elena-northwind") },
   omar: { name: "Omar Haddad", first: "Omar", side: "Client", title: "Digital lead", company: "falcon-ridge", src: photo("omar") },
   lena: { name: "Lena Vogel", first: "Lena", side: "Client", title: "Engineering manager", company: "nordlicht", src: photo("lena") },
   fatima: { name: "Fatima Noor", first: "Fatima", side: "Client", title: "Operations", company: "chai", src: photo("fatima") },

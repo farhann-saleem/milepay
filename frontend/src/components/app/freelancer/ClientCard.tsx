@@ -83,7 +83,7 @@ export function ClientCard({ c, now, i = 0, variant = "card" }: { c: ClientRow; 
               </span>
             </span>
             <span className="grid grid-cols-2 gap-3">
-              <Figure amount={c.inEscrow} label="In escrow" tone="escrow" />
+              <Figure amount={c.inEscrow} label="Locked" tone="escrow" />
               <Figure amount={c.released} label="Released" tone="released" />
             </span>
           </span>

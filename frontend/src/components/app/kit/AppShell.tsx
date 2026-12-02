@@ -65,7 +65,7 @@ function SidebarFrame({ children }: { children: ReactNode }) {
           <main className={MAIN} id="main" tabIndex={-1}>
             {children}
           </main>
-          <footer className="px-7 pb-8 text-[12px] leading-4 text-(--u-muted) max-tablet:px-4">Demo data: “Funded” means recorded in the escrow ledger. No real money moves.</footer>
+          <footer className="px-7 pb-8 text-[12px] leading-4 text-(--u-muted) max-tablet:px-4">Demo only. No real money moves.</footer>
         </div>
       </div>
     </NewContractProvider>

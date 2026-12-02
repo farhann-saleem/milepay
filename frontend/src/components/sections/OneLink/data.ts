@@ -1,41 +1,43 @@
 // Content for the "one lock" section. Story structure and timings follow cal.com's homepage
 // code; the content is MilePay's demo scenario (EditSide Studio x Northwind Media).
-import type { CompanyKey, PersonKey } from "@/components/ui/People";
+import type { PersonKey } from "@/components/ui/People";
 import type { Photo } from "./Print";
 
-/** A sender: a person (shown with their photo) or a company team (shown with the company's mark). */
-export type Person = { name: string; face?: PersonKey; mark?: CompanyKey };
+/** A sender: a person (shown with their photo) or a team (shown with its first letter, like cal.com). */
+export type Person = { name: string; face?: PersonKey };
 
-const northwind: Person = { name: "Sara, Northwind Media", face: "sara" };
-const accounts: Person = { name: "Northwind Accounts", mark: "northwind" };
-const lumen: Person = { name: "James, Lumen Studios", face: "james" };
-const karachiThreads: Person = { name: "Zara, Karachi Threads", face: "zara" };
+const sara: Person = { name: "Sara, Northwind Media", face: "sara" };
+const accounts: Person = { name: "Northwind Accounts" };
+const ayesha: Person = { name: "Ayesha Khan", face: "ayesha" };
+const bilal: Person = { name: "Bilal Ahmed", face: "bilal" };
+const james: Person = { name: "James, Lumen Studios", face: "james" };
+const zara: Person = { name: "Zara, Karachi Threads", face: "zara" };
 /** The visitor: the freelancer. Their own messages never count as unread. */
-export const ME: Person = { name: "Hamza, EditSide Studio", face: "hamza" };
+export const ME: Person = { name: "me", face: "hamza" };
 
 export type Email = { from: Person; subject: string; preview: string; sent: string };
 
 /** The payment-chasing thread, oldest first. It arrives one message at a time. */
 export const THREAD: Email[] = [
-  { from: ME, subject: "Invoice: final cut", preview: "Final cut is in your Drive. Invoice for PKR 150,000 attached.", sent: "Oct 28" },
-  { from: northwind, subject: "Re: Invoice: final cut", preview: "Looks great! We'll process it this week.", sent: "Oct 29" },
-  { from: ME, subject: "Invoice reminder", preview: "Hi, any update on the invoice?", sent: "Nov 4" },
-  { from: northwind, subject: "Re: Invoice reminder", preview: "Finance is on it. Will pay next week.", sent: "Nov 5" },
-  { from: northwind, subject: "One small change first", preview: "Could you swap the music in the intro?", sent: "Nov 8" },
-  { from: ME, subject: "Re: One small change first", preview: "Done, new cut uploaded. Can we close the invoice?", sent: "Nov 9" },
-  { from: northwind, subject: "Fwd: adding accounts", preview: "Looping in our accounts team for the payment.", sent: "Nov 12" },
-  { from: accounts, subject: "Re: Fwd: adding accounts", preview: "Which tax rate applies to this invoice?", sent: "Nov 14" },
-  { from: ME, subject: "Re: tax on the invoice", preview: "It's an export service. Details attached.", sent: "Nov 17" },
-  { from: northwind, subject: "Re: one last thing", preview: "Before we pay, can you also cut a 60 second trailer?", sent: "Nov 22" },
-  { from: ME, subject: "Re: still waiting on payment", preview: "It's been a month. Any update on the payment?", sent: "Nov 27" },
+  { from: ME, subject: "Invoice: final cut", preview: "Files are in your Drive. Invoice for PKR 150,000 attached.", sent: "28 Oct" },
+  { from: sara, subject: "Re: Invoice: final cut", preview: "Looks great! We'll pay it this week.", sent: "29 Oct" },
+  { from: ME, subject: "Invoice reminder", preview: "Hi Sara, any update on the invoice?", sent: "4 Nov" },
+  { from: sara, subject: "Re: Invoice reminder", preview: "Finance is on it. Next week for sure.", sent: "5 Nov" },
+  { from: sara, subject: "One small change first", preview: "Could you swap the music in the intro?", sent: "8 Nov" },
+  { from: ME, subject: "Re: One small change first", preview: "Done, new cut uploaded. Can we close the invoice?", sent: "9 Nov" },
+  { from: sara, subject: "Fwd: adding accounts", preview: "Looping in our accounts team for the payment.", sent: "12 Nov" },
+  { from: accounts, subject: "Re: Fwd: adding accounts", preview: "Which tax rate applies to this invoice?", sent: "14 Nov" },
+  { from: ME, subject: "Re: tax on the invoice", preview: "Export service, 0.25% with PSEB. Details attached.", sent: "17 Nov" },
+  { from: sara, subject: "Re: one last thing", preview: "Before we pay, could you also design the thumbnails?", sent: "22 Nov" },
+  { from: ME, subject: "Re: still waiting on payment", preview: "It's been a month. Any update on the payment?", sent: "27 Nov" },
 ];
 
-/** Older, already-read messages that sit below the thread. */
+/** Older, already-read messages below the thread: other jobs of every kind. */
 export const OLDER: Email[] = [
-  { from: lumen, subject: "Episode 14 notes", preview: "Timestamps for the cuts are in the doc.", sent: "Oct 26" },
-  { from: karachiThreads, subject: "Brand film brief", preview: "Moodboard and shot list attached.", sent: "Oct 25" },
-  { from: northwind, subject: "Rough cut approved", preview: "Script is locked, go ahead with the final.", sent: "Oct 21" },
-  { from: lumen, subject: "Episode 13 is live", preview: "Thanks for the quick turnaround.", sent: "Oct 19" },
+  { from: ayesha, subject: "Logo files", preview: "Final logo and brand colours are in the folder.", sent: "26 Oct" },
+  { from: bilal, subject: "Checkout page is live", preview: "Fixed the mobile layout, please take a look.", sent: "25 Oct" },
+  { from: james, subject: "Episode 14 notes", preview: "Timestamps for the podcast cuts are in the doc.", sent: "23 Oct" },
+  { from: zara, subject: "Product shoot brief", preview: "Shot list and moodboard attached.", sent: "21 Oct" },
 ];
 
 /** Messages visible before the thread starts growing. */
@@ -57,20 +59,10 @@ export const CHAPTERS: Chapter[] = [
     key: "thread",
     from: 0,
     title: "Stop chasing payment over messages",
-    body: "One invoice, eleven messages, two “small changes” and a month later, still unpaid.",
+    body: "One invoice, eleven messages, two extra jobs, still unpaid.",
   },
-  {
-    key: "link",
-    from: LINK_AT,
-    title: "Your client locks the money before you start",
-    body: "The client funds the milestone first, so you can see the money is there.",
-  },
-  {
-    key: "booked",
-    from: BOOKED_AT,
-    title: "Get paid the day your client approves",
-    body: "Their approval releases the money to you, with the tax already worked out.",
-  },
+  { key: "link", from: LINK_AT, title: "Your client locks the money before you start", body: "You can see the money is there before you do the work." },
+  { key: "booked", from: BOOKED_AT, title: "Get paid the day your client approves", body: "Their approval pays you, with the tax already worked out." },
 ];
 
 /** Where the counter jumps when a chapter is picked by hand. */
@@ -79,6 +71,12 @@ export const chapterStart = (key: ChapterKey) => (key === "thread" ? LINK_AT - 1
 export const nextChapterStart = (at: number) => (at >= BOOKED_AT ? 0 : at >= LINK_AT ? BOOKED_AT : LINK_AT);
 /** Minimum time each chapter's progress ring takes. */
 export const chapterMs = (key: ChapterKey) => (key === "thread" ? EMAIL_MS * LINK_AT : key === "link" ? 2800 : 3800);
+
+/** The line under the chapters (cal.com shows a customer stat here; MilePay shows the demo example). */
+export const FACT = {
+  lead: "Example:",
+  text: "Northwind locked PKR 150,000 on contract #0042. EditSide got PKR 149,625 after PKR 375 tax at 0.25%.",
+};
 
 export const PHOTOS: Record<"waiting" | "paid", Photo> = {
   waiting: { src: "/milepay/film/hands-phone.webp", alt: "Hands holding a phone, waiting on a reply.", focusY: 0.5 },

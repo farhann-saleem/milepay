@@ -2,7 +2,7 @@
 
 // /dashboard for both roles, in unfair.so's layout: the page title, then either the first-time
 // state (no contracts yet) or, with data, one KPI strip, a compact next step and the milestones
-// table; "Lately, with MilePay" on the right (below the page under 1200px).
+// table; "Recent activity" on the right (below the page under 1200px).
 import Link from "next/link";
 import { useState } from "react";
 import { isActionable, TASK_VERB, useContractCount } from "@/components/app/kit/data";
@@ -24,11 +24,11 @@ type Tab = MilestoneTab;
 const LIMIT = 8;
 
 const EMPTY: Record<Tab, { title: string; sub: string }> = {
-  all: { title: "No milestones yet", sub: "Start a contract to add the first one." },
-  needs_you: { title: "Nothing needs you", sub: "Work to hand in, reviews and funding show up here." },
-  active: { title: "No active milestones", sub: "Start a contract to get one going." },
-  completed: { title: "Nothing released yet", sub: "Milestones land here once they are approved." },
-  disputed: { title: "No disputes", sub: "Money only freezes when someone raises one." },
+  all: { title: "No milestones yet", sub: "" },
+  needs_you: { title: "Nothing to do right now", sub: "" },
+  active: { title: "Nothing in progress", sub: "" },
+  completed: { title: "Nothing paid yet", sub: "" },
+  disputed: { title: "No disputes", sub: "" },
 };
 
 export function OverviewView() {
@@ -63,16 +63,16 @@ export function OverviewView() {
   const mine = tasks.filter((t) => isActionable(t.kind));
   const cells: KpiCell[] = client
     ? [
-        { label: "In escrow", value: <Money amount={k("escrow")} /> },
-        { label: "Paid, 30 days", value: <Money amount={k("paid")} /> },
-        { label: "Waiting for you", value: formatNumber(mine.length), tone: mine.length ? "blue" : "ink" },
+        { label: "Locked", value: <Money amount={k("escrow")} /> },
+        { label: "Paid (30 days)", value: <Money amount={k("paid")} /> },
+        { label: "Your turn", value: formatNumber(mine.length), tone: mine.length ? "blue" : "ink" },
         { label: "Freelancers", value: formatNumber(k("freelancers")) },
       ]
     : [
-        { label: "In escrow", value: <Money amount={k("escrow")} /> },
-        { label: "Released, 30 days", value: <Money amount={k("released")} /> },
-        { label: "Waiting for you", value: formatNumber(mine.length), tone: mine.length ? "blue" : "ink" },
-        { label: "Tax, 30 days", value: <Money amount={k("tax")} /> },
+        { label: "Locked for you", value: <Money amount={k("escrow")} /> },
+        { label: "Paid (30 days)", value: <Money amount={k("released")} /> },
+        { label: "Your turn", value: formatNumber(mine.length), tone: mine.length ? "blue" : "ink" },
+        { label: "Tax (30 days)", value: <Money amount={k("tax")} /> },
       ];
 
   return (
@@ -95,14 +95,12 @@ export function OverviewView() {
           {next ? (
             <NextStep
               action={{ label: TASK_VERB[next.kind], href: next.href }}
-              count={mine.length}
               sub={next.detail}
               title={next.title}
             />
           ) : waiting ? (
             <NextStep
               action={{ label: copied ? "Link copied" : "Copy invite link", onClick: copyInvite }}
-              sub={`Contract #${waiting.contract.no}`}
               title={waiting.title}
             />
           ) : null}
@@ -114,13 +112,15 @@ export function OverviewView() {
               <Tabs
                 className="min-w-0 flex-1 border-(--u-line)"
                 idPrefix="ov"
-                items={[
-                  { value: "all", label: "All", count: counts.all },
-                  { value: "needs_you", label: "Needs you", count: counts.needs_you },
-                  { value: "active", label: "Active", count: counts.active },
-                  { value: "completed", label: "Released", count: counts.completed },
-                  { value: "disputed", label: "Disputed", count: counts.disputed },
-                ]}
+                items={(
+                  [
+                    { value: "all", label: "All", count: counts.all },
+                    { value: "needs_you", label: "Your turn", count: counts.needs_you },
+                    { value: "active", label: "In progress", count: counts.active },
+                    { value: "completed", label: "Paid", count: counts.completed },
+                    { value: "disputed", label: "Disputed", count: counts.disputed },
+                  ] as const
+                ).filter((t) => t.value === "all" || t.value === tab || t.count > 0)}
                 label="Milestone filter"
                 onValueChange={setPicked}
                 value={tab}

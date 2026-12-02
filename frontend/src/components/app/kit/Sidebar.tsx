@@ -106,7 +106,8 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <div className="flex h-full min-h-0 flex-col px-2 pt-5 pb-3">
-      <div className="flex h-8 items-center px-2.5">
+      {/* 11px = the nav rows' 1px border + 10px padding, so the logo, icons and avatar share one left edge */}
+      <div className="flex h-8 items-center px-[11px]">
         <AppLogo />
       </div>
 
@@ -162,7 +163,6 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
             Sign out
           </button>
         ) : null}
-
 
         <div className="mt-2">{user ? <AccountMenu user={user} variant="row" /> : <Skeleton className="mx-2 h-10" />}</div>
       </div>

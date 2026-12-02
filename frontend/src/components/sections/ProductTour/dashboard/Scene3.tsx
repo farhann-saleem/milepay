@@ -39,7 +39,7 @@ import type { SceneProps } from "./types";
 const STEPS = ["rest", "in", "toWrite", "pressWrite", "written", "locked", "fold", "hold"] as const;
 const WAITS = { in: 380, toWrite: 1200, pressWrite: 850, written: 170, locked: 1500, fold: 1700, hold: 2200 };
 
-const STEP_TEXT = ["Write the contract and its milestones", "Your client locks the money in escrow", "Submit the work, get paid when they approve"];
+const STEP_TEXT = ["Write the contract and its milestones", "Your client locks the money", "Submit the work, get paid when they approve"];
 
 const FACES: { who: PersonKey; left: string; top: string; size: number }[] = [
   { who: "sara", left: "22%", top: "6%", size: 34 },
@@ -153,7 +153,7 @@ export function Scene3({ active, playing, onDone }: SceneProps) {
   const next = fold
     ? [{ id: "ft-submit", title: "Submit work", sub: "Final cut · Northwind Media", link: "Submit" }]
     : locked
-      ? [{ id: "ft-start", title: "Start the work", sub: "The money is safe in escrow", link: "Open" }]
+      ? [{ id: "ft-start", title: "Start the work", sub: "The money is safe", link: "Open" }]
       : written
         ? [{ id: "ft-wait", title: "Northwind Media locks the money", sub: "We let you know the moment it lands", link: "View" }]
         : [{ id: "ft-write", title: "Your first contract goes out", sub: "Set the milestones as you write", link: "Write" }];
@@ -182,14 +182,14 @@ export function Scene3({ active, playing, onDone }: SceneProps) {
               <KpiStrip
                 i={2}
                 items={[
-                  { label: "In escrow", value: <Money value={150_000} /> },
-                  { label: "Released, 30 days", value: <Money value={0} /> },
-                  { label: "Waiting for you", value: <Count value={1} />, tone: "blue" },
-                  { label: "Tax, 30 days", value: <Money value={0} /> },
+                  { label: "Locked", value: <Money value={150_000} /> },
+                  { label: "Paid (30 days)", value: <Money value={0} /> },
+                  { label: "Your turn", value: <Count value={1} />, tone: "blue" },
+                  { label: "Tax (30 days)", value: <Money value={0} /> },
                 ]}
                 on={t.at("fold")}
               />
-              <NextStep i={4} label="Submit" on sub="Northwind Media locked PKR 150,000 in escrow" title="Submit Final cut, colour, captions" />
+              <NextStep i={4} label="Submit" on sub="Northwind Media locked PKR 150,000" title="Submit Final cut, colour, captions" />
               <RowTable i={6} on render={() => ({})} rows={[finalCut, shorts]} who="Client" />
             </>
           )}

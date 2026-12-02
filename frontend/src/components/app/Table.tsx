@@ -44,7 +44,7 @@ export function TR({ className, interactive, ...props }: ComponentProps<"tr"> & 
 
 type Align = { align?: "left" | "right" | "center" };
 
-export function TH({ className, align = "left", ...props }: Omit<ComponentProps<"th">, "align"> & Align) {
+export function TH({ className, align = "left", children, ...props }: Omit<ComponentProps<"th">, "align"> & Align) {
   return (
     <th
       className={cn(
@@ -55,7 +55,10 @@ export function TH({ className, align = "left", ...props }: Omit<ComponentProps<
       )}
       scope="col"
       {...props}
-    />
+    >
+      {/* right-aligned labels: cancel the trailing letter spacing so they end where the numbers end */}
+      {align === "right" ? <span className="-mr-[0.06em]">{children}</span> : children}
+    </th>
   );
 }
 

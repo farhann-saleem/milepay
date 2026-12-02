@@ -128,7 +128,7 @@ function Detail({ item, now, viewer }: { item: InboxItem; now: number; viewer: U
   const other = ms?.counterparty ?? item.actor;
   const freelancer = viewer.role === "freelancer";
   return (
-    <Card className={cn(REVEAL, "grid gap-5 p-5")} key={item.id} variant="flat">
+    <Card className={cn(REVEAL, "grid gap-5 p-4")} key={item.id} variant="flat">
       <header className="flex items-center gap-3">
         <Face item={item} size={44} />
         <div className="grid min-w-0">
@@ -150,7 +150,7 @@ function Detail({ item, now, viewer }: { item: InboxItem; now: number; viewer: U
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="m-0 text-[12px] leading-4 text-hp-muted tabular-nums">
-                #{ms.contract.no} · M{ms.milestone.n} · {WORK_TYPES[ms.workType].label}
+                {WORK_TYPES[ms.workType].label}
               </p>
               <p className="m-0 truncate text-[15px] leading-6 font-medium text-hp-ink">{ms.milestone.title}</p>
             </div>
@@ -292,9 +292,8 @@ export function InboxView() {
       }
       title="Inbox"
     >
-
       <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,440px)] items-start gap-4 max-desktop:grid-cols-1">
-        <Card className={cn(REVEAL, "min-w-0 px-2 pt-2 pb-2")} style={stagger(1, 60)} variant="flat">
+        <Card className={cn(REVEAL, "min-w-0 px-1 pt-2 pb-1")} style={stagger(1, 60)} variant="flat">
           <div className="px-3">
             <Tabs
               idPrefix="ib"
@@ -340,7 +339,7 @@ export function InboxView() {
                 title={filter === "unread" ? "You're up to date" : "Nothing here yet"}
               />
             )}
-            <div className="px-2">
+            <div className="px-3">
               <ShowMore noun="updates" onToggle={() => setMore((m) => !m)} open={more} shown={LIMIT} total={matching.length} />
             </div>
           </div>

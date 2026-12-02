@@ -70,7 +70,7 @@ export function KpiStrip({ items, className }: { items: KpiCell[]; className?: s
       {items.map((k, i) => (
         <div
           className={cn(
-            "grid min-w-0 content-start gap-1.5 px-4 pt-4 pb-3.5 max-tablet:px-3.5",
+            "grid min-w-0 content-start gap-1.5 px-4 pt-4 pb-3.5",
             i > 0 && "border-l border-(--u-line)",
             "max-tablet:[&:nth-child(3)]:border-l-0 max-tablet:[&:nth-child(n+3)]:border-t",
           )}
@@ -95,7 +95,8 @@ export function KpiStrip({ items, className }: { items: KpiCell[]; className?: s
 
 /**
  * The compact first step once there is data: a blue numbered circle, one title, one line, and
- * a blue button on the right.
+ * a blue button on the right. 16px side padding, like the KPI cells and the table, so their
+ * content shares one left edge.
  */
 export function NextStep({
   title,
@@ -112,7 +113,7 @@ export function NextStep({
   className?: string;
 }) {
   return (
-    <section aria-label="Next step" className={cn(U_CARD, U_REVEAL, "flex items-center gap-4 px-5 py-4 max-tablet:flex-wrap max-tablet:px-4")}>
+    <section aria-label="Next step" className={cn(U_CARD, U_REVEAL, "flex items-center gap-4 px-4 py-4 max-tablet:flex-wrap")}>
       <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-(--u-blue-soft) text-[13px] leading-none font-semibold text-(--u-blue-ink)">
         1
       </span>

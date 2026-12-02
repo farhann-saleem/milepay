@@ -176,7 +176,7 @@ export function ReceiptDialog({
                 />
               )}
               {chain.ok
-                ? `Chain intact · ${chain.count} entries checked`
+                ? `Nothing was changed · ${chain.count} entries checked`
                 : `Chain broken at entry #${chain.brokenAt}`}
             </p>
           </section>

@@ -1,13 +1,14 @@
 "use client";
 
-// /milestones (both roles): every milestone on your contracts in one table, with underlined
-// filter tabs and a search field. First-time state when there is nothing yet.
+// /milestones (both roles): every milestone on your contracts as compact rows grouped by stage
+// ("Your turn", "In progress", "Paid"), with underlined filter tabs and a search field. A filtered
+// tab shows one list. First-time state when there is nothing yet.
 import { useState } from "react";
 import { useContractCount } from "@/components/app/kit/data";
-import { MilestoneTable } from "@/components/app/kit/MilestoneTable";
 import { useNewContract } from "@/components/app/kit/NewContract";
 import { Page } from "@/components/app/kit/Page";
 import { PageFirstTime } from "@/components/app/kit/PageFirstTime";
+import { StageList } from "@/components/app/kit/StageList";
 import { UEmpty, USearch } from "@/components/app/kit/Table";
 import { U_BTN_BLUE } from "@/components/app/kit/tokens";
 import { Tabs } from "@/components/app/Tabs";
@@ -15,11 +16,11 @@ import { useMilestoneRows, useMilestoneTabCounts, useNow, useSession } from "@/l
 import type { MilestoneTab } from "@/lib/milepay/selectors";
 
 const EMPTY: Record<MilestoneTab, { title: string; sub: string }> = {
-  all: { title: "No milestones yet", sub: "Start a contract to add the first one." },
-  needs_you: { title: "Nothing needs you", sub: "Work to hand in, reviews and funding show up here." },
-  active: { title: "No active milestones", sub: "Start a contract to get one going." },
-  completed: { title: "Nothing released yet", sub: "Milestones land here once they are approved." },
-  disputed: { title: "No disputes", sub: "Money only freezes when someone raises one." },
+  all: { title: "No milestones yet", sub: "" },
+  needs_you: { title: "Nothing to do right now", sub: "" },
+  active: { title: "Nothing in progress", sub: "" },
+  completed: { title: "Nothing paid yet", sub: "" },
+  disputed: { title: "No disputes", sub: "" },
 };
 
 export function MilestonesView() {
@@ -62,13 +63,15 @@ export function MilestonesView() {
         <Tabs
           className="min-w-0 border-b-0"
           idPrefix="ml"
-          items={[
-            { value: "all", label: "All", count: counts.all },
-            { value: "needs_you", label: "Needs you", count: counts.needs_you },
-            { value: "active", label: "Active", count: counts.active },
-            { value: "completed", label: "Released", count: counts.completed },
-            { value: "disputed", label: "Disputed", count: counts.disputed },
-          ]}
+          items={(
+            [
+              { value: "all", label: "All", count: counts.all },
+              { value: "needs_you", label: "Your turn", count: counts.needs_you },
+              { value: "active", label: "In progress", count: counts.active },
+              { value: "completed", label: "Paid", count: counts.completed },
+              { value: "disputed", label: "Disputed", count: counts.disputed },
+            ] as const
+          ).filter((t) => t.value === "all" || t.value === tab || t.count > 0)}
           label="Milestone filter"
           onValueChange={setTab}
           value={tab}
@@ -76,7 +79,7 @@ export function MilestonesView() {
         <USearch className="mb-1.5 w-60 max-tablet:w-full" label="Search milestones" onChange={setSearch} placeholder="Search milestones" value={search} />
       </div>
       <div aria-labelledby={`ml-${tab}`} role="tabpanel">
-        <MilestoneTable empty={empty} now={now} rows={rows} viewer={user.role} />
+        <StageList empty={empty} grouped={tab === "all"} label={tab === "all" ? "Milestones" : "Milestones in this tab"} now={now} paidLimit={search ? 50 : 5} rows={rows} />
       </div>
     </Page>
   );

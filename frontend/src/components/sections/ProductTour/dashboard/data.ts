@@ -59,8 +59,9 @@ export const F_ROWS: Record<"finalCut" | "podcast" | "thumbs" | "captions" | "sh
   shorts: {
     id: "f-shorts",
     name: "Northwind Media",
-    handle: "Sara Collins",
-    face: "sara",
+    // Northwind's social lead owns the shorts, so the two Northwind rows show two people.
+    handle: "Elena Ruiz",
+    face: "elena",
     title: "Shorts pack (5 clips)",
     meta: "#0042 · Video",
     status: "funded",
@@ -140,7 +141,7 @@ export const C_KPI = { escrow: 235_000, paid: 190_000, waiting: 2, people: 4 };
 
 export const C_RECENT: Recent[] = [
   { id: "cr-submit", time: "Tue", title: "EditSide Studio submitted Final cut, colour, captions", sub: "final_cut_v3.mp4 · watermarked preview", face: "hamza" },
-  { id: "cr-ayesha", time: "Mon", title: "Ayesha Khan started App onboarding screens", sub: "PKR 85,000 locked in escrow", face: "ayesha" },
+  { id: "cr-ayesha", time: "Mon", title: "Ayesha Khan started App onboarding screens", sub: "PKR 85,000 locked", face: "ayesha" },
   { id: "cr-priya", time: "Nov 28", title: "You released PKR 40,000 to Priya Shah", sub: "Logo animation pack", face: "priya" },
   { id: "cr-bilal", time: "Nov 27", title: "Bilal Ahmed accepted contract #0051", sub: "Checkout API and tests", face: "bilal" },
 ];

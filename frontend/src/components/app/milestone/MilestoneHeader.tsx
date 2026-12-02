@@ -27,13 +27,13 @@ export function Breadcrumbs({ items }: { items: { label: string; href?: string }
             <li className="flex min-w-0 items-center gap-1" key={i}>
               {it.href && !last ? (
                 <Link
-                  className="max-w-[24ch] truncate rounded-md px-0.5 text-hp-muted no-underline transition-colors duration-150 hover:text-hp-ink focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                  className={cn("max-w-[24ch] truncate rounded-md px-0.5 text-hp-muted no-underline transition-colors duration-150 hover:text-hp-ink focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none", i === 0 && "pl-0")}
                   href={it.href}
                 >
                   {it.label}
                 </Link>
               ) : (
-                <span aria-current={last ? "page" : undefined} className={cn("max-w-[28ch] truncate px-0.5", last ? "font-medium text-hp-ink" : "text-hp-muted")}>
+                <span aria-current={last ? "page" : undefined} className={cn("max-w-[28ch] truncate px-0.5", i === 0 && "pl-0", last ? "font-medium text-hp-ink" : "text-hp-muted")}>
                   {it.label}
                 </span>
               )}
@@ -146,7 +146,7 @@ export function MilestoneHeader({ d }: { d: MilestoneDetail }) {
 
       {m.disputed ? <DisputeBanner d={d} /> : null}
 
-      <Card className="p-5 max-tablet:p-4" variant="flat">
+      <Card className="p-4" variant="flat">
         <h2 className="sr-only">Progress</h2>
         <Stepper className="max-tablet:hidden" current={current} label="Milestone progress" steps={steps} />
         <Stepper className="tablet:hidden" current={current} label="Milestone progress" steps={steps} variant="vertical" />
@@ -162,7 +162,7 @@ function DisputeBanner({ d }: { d: MilestoneDetail }) {
   return (
     <section
       aria-labelledby="dispute-title"
-      className="grid gap-3 rounded-[16px] border border-destructive bg-(--u-card) p-5 animate-in fade-in slide-in-from-top-2 duration-300 motion-reduce:animate-none max-tablet:p-4"
+      className="grid gap-3 rounded-[16px] border border-destructive bg-(--u-card) p-4 animate-in fade-in slide-in-from-top-2 duration-300 motion-reduce:animate-none"
       role="region"
     >
       <div className="flex min-w-0 items-start gap-3">

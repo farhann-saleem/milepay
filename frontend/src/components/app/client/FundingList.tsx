@@ -88,7 +88,7 @@ function Row({
             className="size-3.5"
             strokeWidth={2.25}
           />
-          Nothing to fund until {name} accepts.
+          Nothing to lock until {name} accepts.
         </p>
       ) : confirming ? (
         <div className="ml-12 grid gap-2.5 rounded-[12px] border border-(--u-line) bg-(--u-plate) p-3 animate-in fade-in-0 slide-in-from-top-1 duration-200 motion-reduce:animate-none max-tablet:ml-0">
@@ -154,7 +154,7 @@ export function FundingList({
       r.ok
         ? {
             tone: "success",
-            title: `${formatPKR(m.amount)} locked in escrow`,
+            title: `${formatPKR(m.amount)} locked`,
             body: `Money is released only when you approve.`,
           }
         : {
@@ -223,10 +223,9 @@ export function FundingList({
         </ul>
       ) : (
         <EmptyState
-          body="New milestones show up here."
           className="py-6"
           icon={<LockIcon />}
-          title="Nothing to fund"
+          title="Nothing to lock"
         />
       )}
       {items.length > limit ? (

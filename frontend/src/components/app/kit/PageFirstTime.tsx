@@ -127,7 +127,7 @@ export function PageFirstTime({ page }: { page: FirstTimePage }) {
         preview: <MoneyListPreview kind="payments" user={user} />,
         title: "Every rupee, accounted for",
         lead: "Every lock and release lands here as a row, with a receipt.",
-        steps: ["Fund a milestone into escrow", "The freelancer hands in the work", "Approving it releases the money"],
+        steps: ["Lock the money for a milestone", "The freelancer hands in the work", "You approve and they get paid"],
         primary: newContract,
         secondary: sample,
       };

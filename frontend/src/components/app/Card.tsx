@@ -21,7 +21,8 @@ export function Card({
 
 /**
  * A titled card section (LoopAI's "Revenue Analytics", "Priority tasks"…):
- * title + optional description on the left, `action` (buttons, pickers) on the right.
+ * title + optional description on the left, `action` (buttons, pickers) on the right. 16px
+ * sides, the same inset as the KPI strip and table cells, so stacked cards share one text edge.
  */
 export function Panel({
   title,
@@ -44,7 +45,7 @@ export function Panel({
 }) {
   return (
     <Tag aria-labelledby={id ? `${id}-title` : undefined} className={cn(U_CARD, "flex min-w-0 flex-col", className)} id={id}>
-      <header className="flex min-h-[56px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-5 pt-4 pb-3 max-tablet:px-4">
+      <header className="flex min-h-[56px] flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 pt-4 pb-3">
         <div className="min-w-0">
           <h2 className="m-0 text-[15px] leading-5 font-semibold text-(--u-ink)" id={id ? `${id}-title` : undefined}>
             {title}
@@ -53,7 +54,7 @@ export function Panel({
         </div>
         {action ? <div className="flex shrink-0 items-center gap-2">{action}</div> : null}
       </header>
-      <div className={cn("min-w-0 flex-1 px-5 pb-5 max-tablet:px-4 max-tablet:pb-4", bodyClassName)}>{children}</div>
+      <div className={cn("min-w-0 flex-1 px-4 pb-4", bodyClassName)}>{children}</div>
     </Tag>
   );
 }

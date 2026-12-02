@@ -25,7 +25,7 @@ import { LockIcon, UnlockIcon } from "@/components/app/icons";
 import { Money } from "@/components/app/Money";
 import { KpiStrip, Page, SectionHead } from "@/components/app/kit/Page";
 import { PageFirstTime } from "@/components/app/kit/PageFirstTime";
-import { UEmpty, UPerson, UTable, UTd, UTh, UTr, UTwoLine } from "@/components/app/kit/Table";
+import { U_INSET, UEmpty, UPerson, UTable, UTd, UTh, UTr, UTwoLine } from "@/components/app/kit/Table";
 import { U_BTN_ROW_QUIET, U_BTN_WHITE, U_CARD, U_FOCUS } from "@/components/app/kit/tokens";
 import { Tabs } from "@/components/app/Tabs";
 import { cn } from "@/lib/cn";
@@ -45,7 +45,7 @@ function Movement({ row }: { row: PaymentRow }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 text-[13px] leading-5 font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1.5 [baseline-source:last] text-[13px] leading-[18px] font-medium whitespace-nowrap",
         released ? "text-success-foreground" : "text-hp-ink",
       )}
     >
@@ -176,15 +176,14 @@ export function PaymentsView() {
     >
       <KpiStrip
         items={[
-          { label: "In escrow", value: <Money amount={escrow?.value ?? 0} /> },
-          { label: "Paid, 30 days", value: <Money amount={paid30?.value ?? 0} /> },
-          { label: "Paid, all time", value: <Money amount={totals.paid} /> },
+          { label: "Locked", value: <Money amount={escrow?.value ?? 0} /> },
+          { label: "Paid (30 days)", value: <Money amount={paid30?.value ?? 0} /> },
+          { label: "Paid (all time)", value: <Money amount={totals.paid} /> },
           { label: "Waiting for you", value: String(waiting + fundable), tone: waiting + fundable ? "blue" : "ink" },
         ]}
       />
 
-
-      <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] items-start gap-4 max-desktop:grid-cols-1">
+      <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,1fr)] gap-4 max-desktop:grid-cols-1">
         <Panel
           className="scroll-mt-28"
           id="review"
@@ -197,7 +196,7 @@ export function PaymentsView() {
         >
           <ReviewQueue limit={3} />
         </Panel>
-        <Panel className="scroll-mt-28" id="funding" title="Needs funding">
+        <Panel className="scroll-mt-28" id="funding" title="Lock money">
           <FundingList />
         </Panel>
       </div>
@@ -217,7 +216,7 @@ export function PaymentsView() {
       ) : null}
 
       <section aria-labelledby="movements-title" className="grid min-w-0 grid-cols-1 gap-3" id="movements">
-        <SectionHead id="movements-title" title="Movements">
+        <SectionHead id="movements-title" title="History">
           {people.length > 1 ? (
             <div className="w-[220px] max-tablet:w-full">
               <label className="sr-only" htmlFor="payments-who">
@@ -283,12 +282,16 @@ export function PaymentsView() {
               </div>
             ) : (
               <>
-                <UTable className="max-tablet:hidden" label="Movements">
+                <UTable className="max-tablet:hidden" label="History">
                   <thead>
                     <tr>
                       <UTh className="w-[88px]">Date</UTh>
-                      <UTh className="w-[120px]">Movement</UTh>
-                      <UTh hide="narrow">Freelancer</UTh>
+                      <UTh className="w-[120px]" inset={U_INSET.status}>
+                        Movement
+                      </UTh>
+                      <UTh hide="narrow" inset={U_INSET.person}>
+                        Freelancer
+                      </UTh>
                       <UTh>Milestone</UTh>
                       <UTh align="right" className="w-[128px]">
                         Amount

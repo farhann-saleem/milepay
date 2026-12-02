@@ -42,7 +42,7 @@ const HEALTH_LOOK: Record<HealthKey, { Icon: ComponentType<SVGProps<SVGSVGElemen
 export function HealthText({ health, className }: { health: Health; className?: string }) {
   const { Icon, tone } = HEALTH_LOOK[health.key];
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-[13px] leading-5 font-medium whitespace-nowrap", tone, className)} title={health.hint}>
+    <span className={cn("inline-flex items-center gap-1.5 [baseline-source:last] text-[13px] leading-5 font-medium whitespace-nowrap", tone, className)} title={health.hint}>
       <Icon className="size-3.5 shrink-0" strokeWidth={2.25} />
       {health.label}
     </span>

@@ -27,7 +27,7 @@ function UserMessage({ children }: { children: ReactNode }) {
   );
 }
 
-/** Collapsed "✓ Server checked 1 step ›" line above MilePay's update. */
+/** Collapsed "✓ Completed 1 step ›" line above the agent's answer. */
 function AgentSteps({ count }: { count: number }) {
   return (
     <div className="flex flex-col">
@@ -36,7 +36,7 @@ function AgentSteps({ count }: { count: number }) {
           <circle cx="12" cy="12" r="10" />
           <path d="m9 12 2 2 4-4" />
         </svg>
-        {"Server checked "}
+        {"Completed "}
         {count} {count === 1 ? "step" : "steps"}
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-chevron-right size-3.5" aria-hidden="true">
           <path d="m9 18 6-6-6-6" />
@@ -54,44 +54,23 @@ function AgentText({ children }: { children: ReactNode }) {
   );
 }
 
-const LOCK = (
-  <>
-    <rect height="11" rx="2" width="16" x="4" y="11" />
-    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-  </>
-);
-const CHECK = <path d="M20 6 9 17l-5-5" />;
-
-/**
- * The MilePay milestone card that replaces the whole thread: an icon tile (lock while funded,
- * check once released), the state and amount, and one line of detail.
- */
-function MilestoneCard({ icon, title, subtitle, released }: { icon: ReactNode; title: string; subtitle: string; released?: boolean }) {
+/** Bordered list of results under the agent's answer (cal.com's booking rows). */
+function ResultList({ rows }: { rows: { title: string; subtitle: string }[] }) {
   return (
-    <div className="flex w-full items-center gap-3 overflow-hidden rounded-lg px-3 py-2.5 shadow-[inset_0_0_0_1px_var(--color-border)]">
-      <span
-        aria-hidden="true"
-        className={cn(
-          "grid size-8 flex-none place-items-center rounded-md bg-hp-field",
-          released ? "text-hp-accent" : "text-hp-ink",
-        )}
-      >
-        <svg className="size-4" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" viewBox="0 0 24 24">
-          {icon}
-        </svg>
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate font-semibold text-foreground text-sm tabular-nums">{title}</span>
-        <span className="truncate text-muted-foreground text-xs tabular-nums">{subtitle}</span>
-      </span>
+    <div className="w-full overflow-hidden rounded-lg shadow-[inset_0_0_0_1px_var(--color-border)]">
+      {rows.map((row) => (
+        <div key={row.title + row.subtitle} className="flex items-center gap-2 border-border border-t px-2.5 py-2 first:border-t-0">
+          <span className="flex min-w-0 flex-1 flex-col">
+            <span className="truncate font-medium text-foreground text-xs">{row.title}</span>
+            <span className="truncate text-muted-foreground text-xs tabular-nums">{row.subtitle}</span>
+          </span>
+        </div>
+      ))}
     </div>
   );
 }
 
-/**
- * A small milestone thread (cal.com's agent chat): title bar with the orb, the contractor's
- * message, then MilePay's update 0.9 s later.
- */
+/** A small agent chat: title bar with the orb, the freelancer's ask, then the agent's reply 0.9 s later. */
 function AgentChat({ face, title, ask, reply, on }: { face: string; title: string; ask: string; reply: ReactNode; on: boolean }) {
   return (
     <div className="text-left" data-agent-face={face}>
@@ -111,13 +90,11 @@ function AgentChat({ face, title, ask, reply, on }: { face: string; title: strin
   );
 }
 
-const TITLE = "Milestone 2 · Final cut, colour, captions";
-
-/** Chapter 2: the client funds the milestone, so the money is locked before work starts. */
+/** Chapter 2: the agent sends the client a link to lock the money for the milestone. */
 export function LinkChat({ on }: { on: boolean }) {
   return (
     <AgentChat
-      ask="Sent Milestone 2 to Northwind Media to fund before I start."
+      ask={"Ask Northwind to lock PKR\u00a0150,000 for milestone 2"}
       face="link"
       on={on}
       reply={
@@ -125,43 +102,37 @@ export function LinkChat({ on }: { on: boolean }) {
           <AgentSteps count={1} />
           <AgentText>
             <p>
-              {"Northwind Media funded it. The money is "}
-              <strong>locked in escrow</strong> and released when they approve the work.
+              {"Done. Northwind Media locked "}
+              <strong>{"PKR\u00a0150,000"}</strong>, so you can start. It is paid out when they approve the work.
             </p>
           </AgentText>
-          <MilestoneCard icon={LOCK} subtitle="Northwind Media · released on approval" title="Funded · PKR 150,000" />
         </>
       }
-      title={TITLE}
+      title="Milestone 2 link"
     />
   );
 }
 
-/** Chapter 3: the client approves and the money is released, with the tax worked out. */
+/** Chapter 3: the agent confirms the client approved and the money was paid out. */
 export function BookedChat({ on }: { on: boolean }) {
   return (
     <AgentChat
-      ask="Submitted the final cut for review."
+      ask="Did Northwind approve milestone 2?"
       face="booked"
       on={on}
       reply={
         <>
-          <AgentSteps count={2} />
+          <AgentSteps count={1} />
           <AgentText>
             <p>
-              {"Northwind approved it, so the money was "}
-              <strong>released automatically</strong>.
+              {"Yes. Sara approved it on "}
+              <strong>2 Dec</strong>, and the money reached you the same day.
             </p>
           </AgentText>
-          <MilestoneCard
-            icon={CHECK}
-            released
-            subtitle="PSEB export tax 0.25%: PKR 375 · you keep PKR 149,625"
-            title="Released · PKR 150,000"
-          />
+          <ResultList rows={[{ title: "Final cut, colour, captions for Northwind Media", subtitle: "PKR 149,625 after PKR 375 tax (0.25% with PSEB)" }]} />
         </>
       }
-      title={TITLE}
+      title="Milestone 2"
     />
   );
 }

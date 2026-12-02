@@ -159,7 +159,7 @@ export function MilestonesMini({ user }: { user: User | null }) {
   const copy = WORK_COPY[workKeyOf(user)];
   const rows: { title: string; tone: "released" | "escrow" | "muted"; label: string }[] = [
     { title: copy.milestones[0], tone: "released", label: "Released" },
-    { title: copy.milestones[1], tone: "escrow", label: "In escrow" },
+    { title: copy.milestones[1], tone: "escrow", label: "Locked" },
     { title: copy.milestones[2], tone: "muted", label: "Draft" },
   ];
   return (
@@ -334,7 +334,7 @@ export function ChainMini() {
       </ul>
       <div className="mt-2.5 border-t border-(--u-line) pt-2">
         <DotText className={cn("text-[11px] leading-4 font-medium", GREEN)} tone="released">
-          Chain intact
+          Nothing was changed
         </DotText>
       </div>
     </div>

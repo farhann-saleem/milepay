@@ -42,7 +42,7 @@ function ChainPanel() {
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
   const now = useNow();
   return (
-    <Panel id="chain" title="Chain health">
+    <Panel id="chain" title="Record check">
       <div className="grid gap-4">
         <div className="flex items-center gap-3">
           <span
@@ -53,10 +53,10 @@ function ChainPanel() {
           </span>
           <div className="min-w-0">
             <p className={cn("m-0 font-display text-[20px] leading-7 font-semibold", chain.ok ? "text-hp-ink" : "text-destructive-foreground")}>
-              {chain.ok ? "Chain intact" : "Chain broken"}
+              {chain.ok ? "Nothing was changed" : "Something was changed"}
             </p>
             <p className="m-0 text-[13px] leading-5 text-hp-muted">
-              {chain.ok ? "Each entry is hashed to the last" : `Entry #${chain.brokenAt} doesn't match its hash.`}
+              {chain.ok ? "Every entry is sealed to the one before" : `Entry #${chain.brokenAt} doesn't match its hash.`}
             </p>
           </div>
         </div>
@@ -136,7 +136,10 @@ function ReleasesTable({ rows, now }: { rows: TaxLedgerRow[]; now: number }) {
         <THead>
           <TR>
             <TH className="w-[10%]">Released</TH>
-            <TH className="w-[22%]">Client</TH>
+            <TH className="w-[22%]">
+              {/* lines up with the client's name, not the 28px avatar (+ 12px gap) */}
+              <span className="block pl-10">Client</span>
+            </TH>
             <TH className="w-[23%]">Milestone</TH>
             <TH className="w-[17%]">Tax type</TH>
             <TH align="right" className="w-[11%]">
@@ -198,11 +201,11 @@ function ReleasesTable({ rows, now }: { rows: TaxLedgerRow[]; now: number }) {
         </tfoot>
       </Table>
 
-      <ul className="m-0 grid list-none grid-cols-1 gap-2 p-0 tablet:grid-cols-2 lg:hidden">
+      <ul className="m-0 grid list-none grid-cols-[minmax(0,1fr)] gap-2 p-0 tablet:grid-cols-[repeat(2,minmax(0,1fr))] lg:hidden">
         {rows.map((r, i) => (
           <li className={REVEAL} key={r.record.milestone} style={stagger(Math.min(i, 8), 0, 40)}>
             <Link
-              className={cn("grid h-full content-between gap-3 rounded-[14px] bg-hp-plate p-4 no-underline shadow-[inset_0_0_0_1px_var(--color-hp-line-2)]", FOCUS_RING)}
+              className={cn("grid h-full grid-cols-[minmax(0,1fr)] content-between gap-3 rounded-[14px] bg-hp-plate p-4 no-underline shadow-[inset_0_0_0_1px_var(--color-hp-line-2)]", FOCUS_RING)}
               href={routes.milestone(r.milestone.id)}
             >
               <span className="flex items-start justify-between gap-3">
@@ -287,7 +290,7 @@ export function LedgerView() {
           { label: "Released", value: <Money amount={ledger.totals.gross} /> },
           { label: "Tax", value: <Money amount={ledger.totals.tax} /> },
           { label: "Net to you", value: <Money amount={ledger.totals.net} /> },
-          { label: "Chain", value: chain.ok ? "Intact" : "Broken", tone: chain.ok ? "ink" : "blue" },
+          { label: "Records", value: chain.ok ? "Safe" : "Changed", tone: chain.ok ? "ink" : "blue" },
         ]}
       />
 

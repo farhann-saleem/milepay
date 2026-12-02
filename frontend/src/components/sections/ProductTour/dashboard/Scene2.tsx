@@ -146,9 +146,9 @@ export function Scene2({ active, playing, onDone }: SceneProps) {
           <TitleRow action={<span className={BTN_BLUE}>Invite a freelancer</span>} on={on} />
           <KpiStrip
             items={[
-              { label: "In escrow", value: <Money value={released ? C_KPI.escrow - FINAL_CUT.gross : C_KPI.escrow} />, flash: released && !t.at("hold") },
-              { label: "Paid, 30 days", value: <Money value={released ? C_KPI.paid + FINAL_CUT.gross : C_KPI.paid} />, flash: released && !t.at("hold") },
-              { label: "Waiting for you", value: <Count value={released ? 1 : C_KPI.waiting} />, tone: "blue" },
+              { label: "Locked", value: <Money value={released ? C_KPI.escrow - FINAL_CUT.gross : C_KPI.escrow} />, flash: released && !t.at("hold") },
+              { label: "Paid (30 days)", value: <Money value={released ? C_KPI.paid + FINAL_CUT.gross : C_KPI.paid} />, flash: released && !t.at("hold") },
+              { label: "Your turn", value: <Count value={released ? 1 : C_KPI.waiting} />, tone: "blue" },
               { label: "Freelancers", value: C_KPI.people },
             ]}
             on={on}

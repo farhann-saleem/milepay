@@ -19,13 +19,13 @@ export function ChainStatus({ ok, count, brokenAt, className }: { ok: boolean; c
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 text-[13px] leading-5 font-medium whitespace-nowrap tabular-nums transition-colors duration-300",
+        "inline-flex items-center gap-1.5 [baseline-source:last] text-[13px] leading-5 font-medium whitespace-nowrap tabular-nums transition-colors duration-300",
         ok ? "text-success-foreground" : "text-destructive-foreground",
         className,
       )}
     >
       {ok ? <ChainIcon className="size-4" /> : <ChainBrokenIcon className="size-4" />}
-      {ok ? `Chain intact · ${count} entries` : `Chain broken at entry #${brokenAt}`}
+      {ok ? `Nothing was changed · ${count} entries` : `Entry #${brokenAt} was changed`}
     </span>
   );
 }

@@ -125,14 +125,14 @@ export function Scene5({ active, playing, onDone }: SceneProps) {
           <TitleRow action={<span className={BTN_BLUE}>New contract</span>} on={on} />
           <KpiStrip
             items={[
-              { label: "In escrow", value: <Money value={landed ? F_KPI.escrow - FINAL_CUT.gross : F_KPI.escrow} />, flash },
-              { label: "Released, 30 days", value: <Money value={landed ? F_KPI.released + FINAL_CUT.gross : F_KPI.released} />, flash, anchor: "kpi-released" },
-              { label: "Waiting for you", value: <Count value={F_KPI.waiting} />, tone: "blue" },
-              { label: "Tax, 30 days", value: <Money value={landed ? F_KPI.tax + FINAL_CUT.tax : F_KPI.tax} />, flash, anchor: "kpi-tax" },
+              { label: "Locked", value: <Money value={landed ? F_KPI.escrow - FINAL_CUT.gross : F_KPI.escrow} />, flash },
+              { label: "Paid (30 days)", value: <Money value={landed ? F_KPI.released + FINAL_CUT.gross : F_KPI.released} />, flash, anchor: "kpi-released" },
+              { label: "Your turn", value: <Count value={F_KPI.waiting} />, tone: "blue" },
+              { label: "Tax (30 days)", value: <Money value={landed ? F_KPI.tax + FINAL_CUT.tax : F_KPI.tax} />, flash, anchor: "kpi-tax" },
             ]}
             on={on}
           />
-          <NextStep count={F_KPI.waiting} label="Submit" on={on} sub="Lumen Studios · PKR 250,000 in escrow" title="Submit Podcast edit, ep. 12 to 14" />
+          <NextStep count={F_KPI.waiting} label="Submit" on={on} sub="Lumen Studios · PKR 250,000" title="Submit Podcast edit, ep. 12 to 14" />
           <RowTable
             on={on}
             render={(row) =>

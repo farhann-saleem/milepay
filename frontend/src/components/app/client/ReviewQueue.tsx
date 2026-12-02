@@ -349,7 +349,7 @@ function ReviewCard({
               className="block font-display text-[18px] leading-6 font-semibold text-hp-ink"
             />
             <span className="text-[12px] leading-4 text-hp-muted">
-              {released ? "released" : "locked in escrow"}
+              {released ? "paid" : "locked"}
             </span>
           </p>
         </div>
@@ -375,7 +375,7 @@ function ReviewCard({
         </dl>
 
         {item.frozen && outcome?.kind !== "disputed" ? (
-          <ApiMessage title="Dispute open · waiting for admin" tone="frozen">
+          <ApiMessage title="Dispute: MilePay is checking" tone="frozen">
             {m.disputeNote ? `“${m.disputeNote}” ` : ""}
             <Link
               className="font-medium text-hp-ink underline-offset-2 hover:underline"
@@ -388,7 +388,7 @@ function ReviewCard({
 
         {item.changeRequest && !item.frozen ? (
           <p className="m-0 text-[13px] leading-5 text-hp-body">
-            Change request waiting for {name}&apos;s quote.
+            Waiting for {name}&apos;s price for the new work.
           </p>
         ) : null}
 
@@ -543,8 +543,8 @@ function ReviewCard({
                   hint={
                     willBePaid
                       ? item.revisions.left === 0
-                        ? "No revisions left: the freelancer quotes it as a change request."
-                        : "Sounds like new work: the freelancer quotes it as a change request."
+                        ? "No free changes left. More work gets a new price."
+                        : "This sounds like new work. It gets a new price."
                       : `Revision ${item.revisions.used + 1} of ${item.revisions.included}.`
                   }
                   label="What should change?"
@@ -586,7 +586,7 @@ function ReviewCard({
               <div className="mt-3 grid gap-3 rounded-[14px] border border-(--u-line) bg-(--u-plate) p-4">
                 <Field
                   error={mode === "dispute" ? error : null}
-                  hint={`Freezes the ${formatPKR(m.amount)} until an admin resolves it.`}
+                  hint={`Holds the ${formatPKR(m.amount)} until MilePay decides.`}
                   label="What went wrong?"
                 >
                   {(p) => (

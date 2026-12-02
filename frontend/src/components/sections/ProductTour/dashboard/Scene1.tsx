@@ -33,8 +33,8 @@ export function Scene1({ active, playing, onDone }: SceneProps) {
   const next = funded && !submitted ? [{ id: "fn-shorts", title: "Submit work", sub: "Shorts pack · Northwind Media", link: "Submit" }, ...F_NEXT] : F_NEXT;
 
   const step = funded && !submitted
-    ? { title: "Submit Shorts pack (5 clips)", sub: "Northwind Media locked PKR 50,000 in escrow", label: "Submit" }
-    : { title: "Submit Podcast edit, ep. 12 to 14", sub: "Lumen Studios · PKR 250,000 in escrow", label: "Submit" };
+    ? { title: "Submit Shorts pack (5 clips)", sub: "Northwind Media locked PKR 50,000", label: "Submit" }
+    : { title: "Submit Podcast edit, ep. 12 to 14", sub: "Lumen Studios · PKR 250,000", label: "Submit" };
 
   const cursor = t.at("hold") ? null : t.at("toSubmit") ? "shorts" : on ? "rest" : null;
 
@@ -46,10 +46,10 @@ export function Scene1({ active, playing, onDone }: SceneProps) {
           <TitleRow action={<span className={BTN_BLUE}>New contract</span>} on={on} />
           <KpiStrip
             items={[
-              { label: "In escrow", value: <Money value={escrow} />, flash: funded && !submitted },
-              { label: "Released, 30 days", value: <Money value={on ? F_KPI.released : 0} /> },
-              { label: "Waiting for you", value: <Count value={waiting} />, tone: "blue" },
-              { label: "Tax, 30 days", value: <Money value={on ? F_KPI.tax : 0} /> },
+              { label: "Locked", value: <Money value={escrow} />, flash: funded && !submitted },
+              { label: "Paid (30 days)", value: <Money value={on ? F_KPI.released : 0} /> },
+              { label: "Your turn", value: <Count value={waiting} />, tone: "blue" },
+              { label: "Tax (30 days)", value: <Money value={on ? F_KPI.tax : 0} /> },
             ]}
             on={on}
           />

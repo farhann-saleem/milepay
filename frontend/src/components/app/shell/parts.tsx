@@ -170,7 +170,7 @@ export function AccountMenu({ user, variant = "avatar" }: { user: User; variant?
         {variant === "row" ? (
           <Menu.Trigger
             aria-label={`Account: ${user.name}, ${ROLE_LABEL[user.role]}`}
-            className="flex w-full min-w-0 items-center gap-2.5 rounded-[8px] px-2 py-1.5 text-left outline-none transition-colors duration-150 ease-out hover:bg-(--u-hover) focus-visible:ring-2 focus-visible:ring-(--u-blue-ink) data-popup-open:bg-(--u-hover)"
+            className="flex w-full min-w-0 items-center gap-2.5 rounded-[8px] border border-transparent px-2.5 py-1.5 text-left outline-none transition-colors duration-150 ease-out hover:bg-(--u-hover) focus-visible:ring-2 focus-visible:ring-(--u-blue-ink) data-popup-open:bg-(--u-hover)"
           >
             <Avatar name={user.contact?.name ?? user.name} size={32} src={user.avatar ?? user.contact?.avatar} tone="ink" />
             <span className="grid min-w-0 flex-1">

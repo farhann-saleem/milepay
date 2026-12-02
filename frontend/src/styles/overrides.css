@@ -53,3 +53,18 @@ html {
   60% { translate: 0 0.08em; }
   80% { translate: 0 -0.15em; }
 }
+
+/* Footer scene birds (Footer/FooterScene.tsx), after 8x.life's ft-cross, ft-bob and ft-flap:
+   each flock crosses the sky between its own --from and --to, birds bob and flap. */
+@keyframes mp-ft-cross {
+  from { translate: var(--from) 0; }
+  to { translate: var(--to) 0; }
+}
+@keyframes mp-ft-bob {
+  from { translate: 0 -5px; }
+  to { translate: 0 5px; }
+}
+@keyframes mp-ft-flap {
+  0%, 100% { scale: 1 1; }
+  50% { scale: 1 -0.55; }
+}

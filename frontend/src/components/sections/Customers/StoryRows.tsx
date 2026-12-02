@@ -64,7 +64,7 @@ export function StoryRows({ className }: { className?: string }) {
           <Accordion.Panel className={PANEL_CLASS} data-slot="accordion-panel" keepMounted>
             <div className="p-0">
               <StoryFigure near={listRef} story={story} />
-              <p className="m-0 px-5 pt-3.5 pb-5 text-sm leading-[1.4] font-medium text-hp-muted max-tablet:px-4 max-tablet:pt-3 max-tablet:pb-4">
+              <p className="m-0 px-4 pt-3.5 pb-5 text-sm leading-[1.4] font-medium text-hp-muted max-tablet:px-3 max-tablet:pt-3 max-tablet:pb-4">
                 <b className="font-semibold text-hp-ink">Milestones</b> {story.milestones}
               </p>
             </div>

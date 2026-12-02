@@ -9,6 +9,7 @@ import {
   BOOKED_AT,
   CHAPTERS,
   EMAIL_MS,
+  FACT,
   FIRST_VISIBLE,
   LINK_AT,
   PHOTOS,
@@ -203,9 +204,12 @@ export function OneLink() {
                 })}
               </ol>
             </div>
+            <p className="m-0 text-sm leading-normal font-medium text-pretty text-hp-body tabular-nums [&_b]:font-semibold [&_b]:text-hp-ink max-w-[440px] max-tablet:hidden">
+              <b>{FACT.lead}</b> {FACT.text}
+            </p>
           </div>
           <figure className="relative m-0 aspect-[4/5] max-h-[calc(100vh-96px)] w-full justify-self-end overflow-hidden rounded-3xl [--rows:5] max-desktop:[--rows:4] max-tablet:aspect-[4/4.4] max-tablet:max-h-[56vh] max-tablet:justify-self-stretch max-tablet:[--rows:3]">
-            {/* Background photo switches to the tidy desk once the money is released. */}
+            {/* Background photo switches to the freelancer walking out once the money is paid. */}
             <Print className={cn(PHOTO, state === "booked" && "opacity-0")} crop={{ x: 0.36 }} photo={PHOTOS.waiting} />
             <Print className={cn(PHOTO, state !== "booked" && "opacity-0")} crop={{ x: 0.5 }} photo={PHOTOS.paid} />
             <div

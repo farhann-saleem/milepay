@@ -17,7 +17,7 @@ export const SESSION_KEY = "milepay-app-session";
 /** localStorage key for the last session, so a new tab starts signed in. */
 export const LAST_SESSION_KEY = "milepay-app-last-session";
 /** Bump when the seed or the DB shape changes: stored data with another version is reseeded. */
-export const DB_VERSION = 7;
+export const DB_VERSION = 8;
 
 export const ZERO_HASH = "0".repeat(64);
 

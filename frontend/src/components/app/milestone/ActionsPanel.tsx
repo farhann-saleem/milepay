@@ -70,10 +70,10 @@ export function ActionsPanel({ d }: { d: MilestoneDetail }) {
     title = "Contract declined";
     body = <Line>No money moved.</Line>;
   } else if (m.disputed) {
-    title = "Dispute open · waiting for admin";
+    title = "Dispute: MilePay is checking";
     body = (
       <Line icon={<SnowflakeIcon />} tone="danger">
-        {formatPKR(m.amount)} stays frozen until an admin resolves it.
+        {formatPKR(m.amount)} is on hold until MilePay decides.
       </Line>
     );
   } else if (d.side === "client") {
@@ -100,7 +100,7 @@ export function ActionsPanel({ d }: { d: MilestoneDetail }) {
       );
     } else if (m.state === "funded") {
       title = `Waiting for ${freelancer} to submit`;
-      body = <Line icon={<LockIcon />}>{formatPKR(m.amount)} is locked in escrow.</Line>;
+      body = <Line icon={<LockIcon />}>{formatPKR(m.amount)} is locked.</Line>;
     } else if (m.state === "submitted") {
       title = "Review the work";
       body = <ReviewActions d={d} onResult={setResult} />;
@@ -281,7 +281,7 @@ function DisputeButton({ d, onResult }: { d: MilestoneDetail; onResult: (r: ApiR
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-(--u-line) pt-4">
       <Dialog
-        description={`${formatPKR(d.milestone.amount)} stays frozen until an admin resolves it.`}
+        description={`${formatPKR(d.milestone.amount)} is on hold until MilePay decides.`}
         footer={
           <>
             <DialogClose>Cancel</DialogClose>

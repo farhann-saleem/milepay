@@ -30,7 +30,22 @@ type Hide = { hide?: "narrow" | "medium" | "phone" };
 
 const hideClass = (h?: Hide["hide"]) => (h === "narrow" ? "@max-[880px]:hidden" : h === "medium" ? "@max-[700px]:hidden" : h === "phone" ? "@max-[540px]:hidden" : "");
 
-export function UTh({ className, align = "left", hide, ...props }: Omit<ComponentProps<"th">, "align"> & Align & Hide) {
+/** Header insets that line a heading up with its cell's text, not the icon in front of it. */
+export const U_INSET = {
+  /** UPerson at 28px: avatar 28 + gap 10. */
+  person: 38,
+  /** StatusText / DotText: icon 14 + gap 6. */
+  status: 20,
+} as const;
+
+export function UTh({
+  className,
+  align = "left",
+  hide,
+  inset,
+  children,
+  ...props
+}: Omit<ComponentProps<"th">, "align"> & Align & Hide & { /** Indent the label to the cell text (see U_INSET). */ inset?: number }) {
   return (
     <th
       className={cn(
@@ -41,7 +56,18 @@ export function UTh({ className, align = "left", hide, ...props }: Omit<Componen
       )}
       scope="col"
       {...props}
-    />
+    >
+      {inset ? (
+        <span className="block" style={{ paddingLeft: inset }}>
+          {children}
+        </span>
+      ) : align === "right" ? (
+        // cancel the trailing letter spacing so the label ends exactly where the numbers end
+        <span className="-mr-[0.06em]">{children}</span>
+      ) : (
+        children
+      )}
+    </th>
   );
 }
 
@@ -109,14 +135,15 @@ export function UTwoLine({ main, sub, strong }: { main: ReactNode; sub?: ReactNo
   );
 }
 
-/** The dark action button and the chevron, at the end of a row. `quiet` = nothing waits on you. */
+/** The action button (76px, the same for every verb) and the chevron, at the end of a row. `quiet` = nothing waits on you.
+ *  On a phone-width table the chevron drops so the milestone keeps more room. */
 export function URowAction({ href, label, quiet, ariaLabel }: { href: string; label: string; quiet?: boolean; ariaLabel?: string }) {
   return (
     <span className="flex items-center justify-end gap-1.5">
-      <Link aria-label={ariaLabel} className={cn(quiet ? U_BTN_ROW_QUIET : U_BTN_ROW, "min-w-[72px]")} href={href}>
+      <Link aria-label={ariaLabel} className={cn(quiet ? U_BTN_ROW_QUIET : U_BTN_ROW, "w-[76px] px-2")} href={href}>
         {label}
       </Link>
-      <ChevronRight aria-hidden="true" className="size-4 text-(--u-muted)" />
+      <ChevronRight aria-hidden="true" className="size-4 text-(--u-muted) @max-[540px]:hidden" />
     </span>
   );
 }
@@ -134,7 +161,7 @@ export type DotTone = keyof typeof DOT;
 
 export function DotText({ tone, children, className }: { tone: DotTone; children: ReactNode; className?: string }) {
   return (
-    <span className={cn("inline-flex max-w-full min-w-0 items-center gap-1.5 align-middle text-[13px] leading-[18px] whitespace-nowrap text-(--u-ink)", className)}>
+    <span className={cn("inline-flex max-w-full min-w-0 items-center gap-1.5 [baseline-source:last] text-[13px] leading-[18px] whitespace-nowrap text-(--u-ink)", className)}>
       <span aria-hidden="true" className={cn("size-1.5 shrink-0 rounded-full", DOT[tone])} />
       <span className="min-w-0 truncate">{children}</span>
     </span>

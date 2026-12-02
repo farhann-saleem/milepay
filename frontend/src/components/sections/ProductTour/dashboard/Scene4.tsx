@@ -166,7 +166,7 @@ function Pane({
         </div>
         <KpiPair items={kpis} />
         <RowTable dense after={after} on render={render} rows={rows} who={role === "client" ? "Freelancer" : "Client"} />
-        {tier !== "narrow" && <Lately max={2} on recent={recent} title="Lately" />}
+        {tier !== "narrow" && <Lately max={2} on recent={recent} title="Recent activity" />}
       </div>
     </div>
   );
@@ -276,8 +276,8 @@ export function Scene4({ active, playing, onDone }: SceneProps) {
           after={(row) => (row.id === clientRow.id ? <ReviewDrawer approved={approved} open={t.at("reviewing") && !released} pressing={t.is("pressApprove")} /> : null)}
           i={1}
           kpis={[
-            { label: "In escrow", value: <Money value={released ? C_KPI.escrow - FINAL_CUT.gross : C_KPI.escrow} />, flash },
-            { label: "Paid, 30 days", value: <Money value={released ? C_KPI.paid + FINAL_CUT.gross : C_KPI.paid} />, flash },
+            { label: "Locked", value: <Money value={released ? C_KPI.escrow - FINAL_CUT.gross : C_KPI.escrow} />, flash },
+            { label: "Paid (30 days)", value: <Money value={released ? C_KPI.paid + FINAL_CUT.gross : C_KPI.paid} />, flash },
           ]}
           on={on}
           recent={clientRecent}
@@ -290,8 +290,8 @@ export function Scene4({ active, playing, onDone }: SceneProps) {
         <Pane
           i={2}
           kpis={[
-            { label: "In escrow", value: <Money value={released ? F_KPI.escrow - FINAL_CUT.gross : F_KPI.escrow} />, flash },
-            { label: "Released, 30 days", value: <Money value={released ? F_KPI.released + FINAL_CUT.gross : F_KPI.released} />, flash },
+            { label: "Locked", value: <Money value={released ? F_KPI.escrow - FINAL_CUT.gross : F_KPI.escrow} />, flash },
+            { label: "Paid (30 days)", value: <Money value={released ? F_KPI.released + FINAL_CUT.gross : F_KPI.released} />, flash },
           ]}
           on={on}
           recent={freelancerRecent}

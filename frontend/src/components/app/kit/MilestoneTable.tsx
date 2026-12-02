@@ -6,7 +6,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { WORK_TYPES } from "@/lib/milepay/constants";
 import { formatDate, formatDue } from "@/lib/milepay/format";
 import type { MilestoneRow } from "@/lib/milepay/selectors";
 import type { Role } from "@/lib/milepay/types";
@@ -14,7 +13,7 @@ import { isOverdue } from "../freelancer/data";
 import { Money } from "../Money";
 import { StatusText } from "../StatusText";
 import { rowVerb } from "./data";
-import { UPerson, URowAction, UTable, UTd, UTh, UTr } from "./Table";
+import { U_INSET, UPerson, URowAction, UTable, UTd, UTh, UTr } from "./Table";
 import { U_FOCUS } from "./tokens";
 
 const statusOf = (r: MilestoneRow) => (r.contract.status === "pending" ? "pending" : r.state);
@@ -23,8 +22,9 @@ const statusLabel = (r: MilestoneRow) =>
 
 function Due({ row, now }: { row: MilestoneRow; now: number }) {
   const m = row.milestone;
-  if (row.state === "released") return <span className="text-(--u-muted)">Paid {formatDate(m.releasedAt, now)}</span>;
-  if ((row.state === "submitted" || row.state === "approved") && m.submittedAt) return <span className="text-(--u-muted)">Submitted {formatDate(m.submittedAt, now)}</span>;
+  // The status column already says Submitted or Released, so only the date shows here.
+  if (row.state === "released") return <span className="text-(--u-muted)">{formatDate(m.releasedAt, now)}</span>;
+  if ((row.state === "submitted" || row.state === "approved") && m.submittedAt) return <span className="text-(--u-muted)">{formatDate(m.submittedAt, now)}</span>;
   if (!m.due) return <span className="text-(--u-muted)">No date</span>;
   return <span className={cn(isOverdue(row, now) ? "font-medium text-destructive-foreground" : "text-(--u-ink)")}>{formatDue(m.due, now)}</span>;
 }
@@ -48,20 +48,26 @@ export function MilestoneTable({
     <UTable label={label}>
       <thead>
         <tr>
+          {/* The person column is a share of the table and the right-hand columns grow from
+              960px up (container width), so wide screens spread the space instead of opening one
+              big gap after the name. Plain px or % only: Chrome treats calc()/max() column widths
+              in a fixed table as auto. */}
           {showPerson ? (
-            <UTh hide="phone">{viewer === "freelancer" ? "Client" : "Freelancer"}</UTh>
+            <UTh className="w-[22%]" hide="phone" inset={U_INSET.person}>
+              {viewer === "freelancer" ? "Client" : "Freelancer"}
+            </UTh>
           ) : null}
           <UTh>Milestone</UTh>
-          <UTh className="w-[128px]" hide="phone">
+          <UTh className="w-[112px] @min-[960px]:w-[13%]" hide="phone" inset={U_INSET.status}>
             Status
           </UTh>
-          <UTh className="w-[96px]" hide="medium">
-            Due
+          <UTh className="w-[88px] @min-[960px]:w-[10%]" hide="medium">
+            Date
           </UTh>
-          <UTh align="right" className="w-[112px]">
+          <UTh align="right" className="w-[104px] @min-[960px]:w-[12%]">
             Amount
           </UTh>
-          <UTh className="w-[124px]">
+          <UTh className="w-[126px] @max-[540px]:w-[104px]">
             <span className="sr-only">Next step</span>
           </UTh>
         </tr>
@@ -79,7 +85,7 @@ export function MilestoneTable({
               <UTr href={r.href} key={r.milestone.id}>
                 {showPerson ? (
                   <UTd hide="phone">
-                    <UPerson sub={other?.contact && other.contact.name !== other.name ? other.contact.name : WORK_TYPES[r.workType].person} user={other} />
+                    <UPerson user={other} />
                   </UTd>
                 ) : null}
                 <UTd>
@@ -87,9 +93,8 @@ export function MilestoneTable({
                     <Link className={cn("truncate rounded-[4px] text-[13px] leading-[18px] text-(--u-ink) no-underline hover:underline", U_FOCUS)} href={r.href} tabIndex={-1}>
                       {r.milestone.title}
                     </Link>
-                    <span className="truncate text-[12px] leading-4 text-(--u-muted)">
-                      <span className="@min-[541px]:hidden">{other?.name} · </span>#{r.contract.no} · M{r.milestone.n}
-                    </span>
+                    {/* on phones the person column is hidden, so their name sits under the milestone */}
+                    <span className="truncate text-[12px] leading-4 text-(--u-muted) @min-[541px]:hidden">{other?.name}</span>
                   </span>
                 </UTd>
                 <UTd className="overflow-hidden" hide="phone">

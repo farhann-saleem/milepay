@@ -16,7 +16,7 @@ export interface TabItem<V extends string = string> {
 
 /** One underlined tab's classes (shared by buttons and links). The underline grows in on select. */
 export const UNDERLINE_TAB =
-  "relative inline-flex h-10 shrink-0 items-center gap-1.5 px-0.5 text-[14px] leading-5 font-medium text-hp-muted no-underline outline-none transition-colors duration-150 ease-out hover:text-hp-ink focus-visible:text-hp-ink focus-visible:after:bg-ring disabled:pointer-events-none disabled:opacity-50 after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-hp-ink after:transition-transform after:duration-300 after:ease-hp aria-selected:text-hp-ink aria-selected:after:scale-x-100 aria-[current=page]:text-hp-ink aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none";
+  "relative inline-flex h-10 shrink-0 items-center gap-1.5 px-0 text-[14px] leading-5 font-medium text-hp-muted no-underline outline-none transition-colors duration-150 ease-out hover:text-hp-ink focus-visible:text-hp-ink focus-visible:after:bg-ring disabled:pointer-events-none disabled:opacity-50 after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:origin-center after:scale-x-0 after:rounded-full after:bg-hp-ink after:transition-transform after:duration-300 after:ease-hp aria-selected:text-hp-ink aria-selected:after:scale-x-100 aria-[current=page]:text-hp-ink aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none";
 
 const UNDERLINE_LIST = "flex min-w-0 gap-6 overflow-x-auto border-b border-hp-line [scrollbar-width:none] max-tablet:gap-5";
 

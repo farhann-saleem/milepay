@@ -2,7 +2,7 @@
 
 // Building blocks for the dashboard scene versions: a static, animatable copy of the signed-in
 // app's unfair.so look (src/components/app/kit: sidebar, title, KPI strip, next step card,
-// Creators-style rows, "Lately, with MilePay" rail), plus the timing helpers every version uses
+// Creators-style rows, "Recent activity" rail), plus the timing helpers every version uses
 // (a pausable step timeline, a number tween, a cal.com-style cursor) and `Fit`, which lays the
 // page out at a fixed design width and scales it into the browser window like a screenshot.
 import {
@@ -479,7 +479,6 @@ export function NextStep({
       <div className={cn("min-w-0 flex-1", SWAP)} key={title}>
         <p className="m-0 truncate text-[15px] leading-5 font-semibold text-(--u-ink)">
           {title}
-          {count && count > 1 && tier !== "narrow" ? <span className="font-normal text-(--u-muted)"> · 1 of {count}</span> : null}
         </p>
         <p className="m-0 truncate text-[13px] leading-[18px] text-(--u-muted)">{sub}</p>
       </div>
@@ -583,12 +582,10 @@ export function Row({
             <Face size={28} who={row.face} />
             <span className="grid min-w-0">
               <span className="truncate text-[13px] leading-[18px] font-semibold text-(--u-ink)">{row.name}</span>
-              <span className="truncate text-[12px] leading-4 text-(--u-muted)">{row.handle}</span>
             </span>
           </span>
           <span className="grid min-w-0">
             <span className="truncate text-[13px] leading-[18px] text-(--u-ink)">{row.title}</span>
-            <span className="truncate text-[12px] leading-4 text-(--u-muted)">{row.meta}</span>
           </span>
           <span className="min-w-0 overflow-hidden">
             <StatusText status={row.status} />
@@ -669,8 +666,8 @@ export type Next = { id: string; title: string; sub: string; link: string };
 
 const RAIL_ROW = "grid grid-cols-[46px_18px_minmax(0,1fr)_auto] items-start gap-x-2.5 py-[7px]";
 
-/** "Lately, with MilePay": RECENT · n with blue checks, then NEXT · n with a blue link. New rows slide open. */
-export function Lately({ recent, next, on = true, i = 2, max = 4, title = "Lately, with MilePay" }: { recent: Recent[]; next?: Next[]; on?: boolean; i?: number; max?: number; title?: string }) {
+/** "Recent activity", like the real app: blue checks, one line each. New rows slide open. `next` is kept for older callers but not shown (the next-step card already says it). */
+export function Lately({ recent, next, on = true, i = 2, max = 4, title = "Recent activity" }: { recent: Recent[]; next?: Next[]; on?: boolean; i?: number; max?: number; title?: string }) {
   const { tier } = useFit();
   const shown = recent.slice(0, tier === "wide" ? max : Math.min(max, 2));
   return (
@@ -679,10 +676,7 @@ export function Lately({ recent, next, on = true, i = 2, max = 4, title = "Latel
         <SparkMark className="size-[22px] text-(--u-blue-ink)" />
         {title}
       </p>
-      <div className={cn("mt-3 pb-2", next && "border-b border-(--u-line)")}>
-        <p className={cn(EYEBROW, "m-0 mb-0.5 pl-1")}>
-          Recent · <span className={cn("inline-block", SWAP)} key={recent.length}>{recent.length}</span>
-        </p>
+      <div className="mt-3 pb-2">
         <ul className="m-0 list-none p-0">
           <AnimatePresence initial={false}>
             {shown.map((item) => (
@@ -709,7 +703,6 @@ export function Lately({ recent, next, on = true, i = 2, max = 4, title = "Latel
                       {item.face ? <Face className="mt-px" size={16} who={item.face} /> : null}
                       <span className="line-clamp-2 min-w-0">{item.title}</span>
                     </span>
-                    <span className="block truncate text-[12px] leading-4 text-(--u-muted)">{item.sub}</span>
                   </span>
                   <span />
                 </div>
@@ -718,27 +711,6 @@ export function Lately({ recent, next, on = true, i = 2, max = 4, title = "Latel
           </AnimatePresence>
         </ul>
       </div>
-      {next && (
-      <div className="pt-2">
-        <p className={cn(EYEBROW, "m-0 mb-0.5 pl-1")}>Next · {next.length}</p>
-        <ul className="m-0 list-none p-0">
-          {next.slice(0, tier === "wide" ? 2 : 1).map((item) => (
-            <li className={cn(RAIL_ROW, SWAP)} key={item.id}>
-              <span />
-              <OpenDot className="mt-px" />
-              <span className="min-w-0">
-                <span className="block truncate text-[13px] leading-[18px] text-(--u-ink)">{item.title}</span>
-                <span className="block truncate text-[12px] leading-4 text-(--u-muted)">{item.sub}</span>
-              </span>
-              <span className="inline-flex items-center gap-0.5 text-[13px] leading-5 font-semibold text-(--u-blue-ink)">
-                {item.link}
-                <ChevronRight className="size-3.5" />
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      )}
     </Reveal>
   );
 }

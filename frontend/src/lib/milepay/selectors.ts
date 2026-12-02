@@ -567,7 +567,7 @@ export function timelineItem(db: MilePayDB, e: LedgerEntry, viewerId: string): T
       break;
     case "funded":
       title = `${who} funded ${what}`;
-      detail = `${money} recorded in escrow`;
+      detail = `${money} locked`;
       break;
     case "submitted":
       title = `${who} submitted ${what}`;
@@ -575,7 +575,7 @@ export function timelineItem(db: MilePayDB, e: LedgerEntry, viewerId: string): T
       break;
     case "revision_requested":
       title = `${who} asked for a revision on ${what}`;
-      detail = note + (typeof e.data.used === "string" ? ` (${e.data.used} used)` : "");
+      detail = note;
       break;
     case "approved":
       title = `${who} approved ${what}`;
@@ -609,7 +609,7 @@ export function timelineItem(db: MilePayDB, e: LedgerEntry, viewerId: string): T
       break;
     case "change_request_opened":
       title = `${who} asked for new work on ${what}`;
-      detail = `${note} (${e.data.reason === "new_scope" ? "new scope" : "no revisions left"}, needs a quote)`;
+      detail = note;
       break;
     case "change_request_quoted":
       title = `${who} quoted a change request`;
@@ -700,28 +700,28 @@ export function priorityTasks(db: MilePayDB, userId: string | null | undefined):
     if (c.status === "pending") {
       const first = ms[0] ?? null;
       if (c.createdBy === me.id)
-        add("awaiting_acceptance", c, first, `Waiting for ${other} to accept`, `Contract #${c.no} · ${ms.length} milestones · ${formatPKR(total)}`, { amount: total });
-      else add("accept", c, first, "Accept an invitation", `${other} sent contract #${c.no} · ${formatPKR(total)}`, { amount: total });
+        add("awaiting_acceptance", c, first, `Waiting for ${other} to accept`, formatPKR(total), { amount: total });
+      else add("accept", c, first, `${other} invited you`, formatPKR(total), { amount: total });
       continue;
     }
     if (c.status !== "active") continue;
     for (const m of ms) {
       if (m.disputed) {
-        add("dispute_open", c, m, "Dispute open · waiting for admin", `${m.title} · escrow frozen`);
+        add("dispute_open", c, m, "Dispute: MilePay is checking", `${m.title} · money on hold`);
         continue;
       }
       for (const cr of ix.crsOf.get(m.id) ?? []) {
         if (cr.status !== "awaiting_quote") continue;
-        if (me.role === "freelancer") add("quote", c, m, "Quote a change request", `${other}: “${cr.note}”`, { id: cr.id, at: cr.at });
-        else add("awaiting_quote", c, m, "Waiting for a quote", `“${cr.note}”`, { id: cr.id, at: cr.at });
+        if (me.role === "freelancer") add("quote", c, m, "Price the new work", `${other}: “${cr.note}”`, { id: cr.id, at: cr.at });
+        else add("awaiting_quote", c, m, `Waiting for ${other}'s price`, `“${cr.note}”`, { id: cr.id, at: cr.at });
       }
       if (me.role === "freelancer") {
         if (m.state === "funded") add("submit", c, m, "Submit work", `${m.title} · ${other}`);
         if (m.state === "draft") add("chase_funding", c, m, `Waiting for ${other} to fund`, m.title);
       } else {
-        if (m.state === "submitted") add("review", c, m, "Review submitted work", `${m.title} · ${other}`);
+        if (m.state === "submitted") add("review", c, m, "Review the work", `${m.title} · ${other}`);
         if (m.state === "draft")
-          add(m.fromCr ? "fund_change" : "fund", c, m, m.fromCr ? "Fund a change request" : "Fund a milestone", `${m.title} · ${other}`);
+          add(m.fromCr ? "fund_change" : "fund", c, m, m.fromCr ? "Lock money for the new work" : "Lock money to start", `${m.title} · ${other}`);
       }
     }
   }

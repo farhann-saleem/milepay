@@ -1,4 +1,4 @@
-import { CompanyMark, Face } from "@/components/ui/People";
+import { Face } from "@/components/ui/People";
 import { cn } from "@/lib/cn";
 import { ME, OLDER, THREAD, type Email } from "./data";
 
@@ -21,7 +21,12 @@ function InboxRow({ email, slot, hidden, unread }: RowProps) {
       {email.from.face ? (
         <Face className="size-8" who={email.from.face} />
       ) : (
-        <CompanyMark className="size-8" company={email.from.mark ?? "northwind"} />
+        <span
+          aria-hidden="true"
+          className="grid size-8 place-items-center rounded-full bg-hp-field text-xs leading-none font-semibold text-hp-body"
+        >
+          {email.from.name[0]}
+        </span>
       )}
       <span className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-0.5">
         <span className="flex items-baseline gap-2">

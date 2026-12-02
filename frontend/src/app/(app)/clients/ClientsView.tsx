@@ -1,48 +1,48 @@
 "use client";
 
-// /clients (freelancer): every client in unfair.so's Creators table. KPI strip, underlined
-// filters, search, then one row per client with where they are (export or domestic), contracts,
-// escrow, released and how it's going, plus the next step as a dark button. First-time state
-// when there are no clients yet.
+// /clients (freelancer): every client as a card, like LoopAI's "Manage Clients": a photo with a
+// ring for the share of milestones paid, the name, the contact and work, then Locked, Paid and
+// Status, and the next step as a small blue button when it's your turn. A short KPI strip and
+// underlined filters sit above. First-time state when there are no clients yet.
 import { useMemo, useState } from "react";
 import { useClientRows, WAITING, YOUR_MOVE, type ClientRow, type HealthKey } from "@/components/app/freelancer/data";
 import { rowVerb } from "@/components/app/kit/data";
 import { useNewContract } from "@/components/app/kit/NewContract";
 import { KpiStrip, Page } from "@/components/app/kit/Page";
 import { PageFirstTime } from "@/components/app/kit/PageFirstTime";
-import { DotText, UCardGrid, UEmpty, UPerson, UPersonCard, URowAction, USearch, UTable, UTd, UTh, UTr, UTwoLine, UViewSwitch, type DotTone, type UView } from "@/components/app/kit/Table";
-import { U_BTN_BLUE } from "@/components/app/kit/tokens";
+import { paidLabel, paidShare, personLine, usePersonColor } from "@/components/app/kit/people";
+import { PeopleGrid, PersonCard, type Figure } from "@/components/app/kit/PersonCard";
+import { UEmpty, USearch } from "@/components/app/kit/Table";
+import { U_BTN_BLUE, U_CARD } from "@/components/app/kit/tokens";
 import { Money } from "@/components/app/Money";
 import { Tabs } from "@/components/app/Tabs";
-import { COUNTRIES, INCOME_TYPE_LABEL, TAX_RATES } from "@/lib/milepay/constants";
-import { formatNumber, formatRate } from "@/lib/milepay/format";
-import { useMilestoneRows, useSession } from "@/lib/milepay/hooks";
+import { COUNTRIES } from "@/lib/milepay/constants";
+import { formatNumber, formatRelative } from "@/lib/milepay/format";
+import { useMilestoneRows, useNow, useSession } from "@/lib/milepay/hooks";
 import type { MilestoneRow } from "@/lib/milepay/selectors";
 
 type Filter = "all" | "export" | "domestic" | "mine" | "waiting";
 
-const HEALTH_DOT: Record<HealthKey, DotTone> = {
-  disputed: "disputed",
-  overdue: "tax",
-  your_move: "review",
-  invited: "muted",
-  funding: "muted",
-  on_track: "escrow",
-  paid: "released",
+/** One or two plain words for the card's Status figure. */
+export const HEALTH_SHORT: Record<HealthKey, { text: string; tone?: Figure["tone"] }> = {
+  overdue: { text: "Overdue", tone: "blue" },
+  your_move: { text: "Your turn", tone: "blue" },
+  disputed: { text: "Disputed" },
+  invited: { text: "Invited", tone: "muted" },
+  funding: { text: "Unfunded", tone: "muted" },
+  on_track: { text: "On track" },
+  paid: { text: "All paid" },
 };
 const isExport = (c: ClientRow) => c.user.country !== "PK";
 
-function contractsLine(c: ClientRow) {
-  return c.activeContracts ? `${formatNumber(c.activeContracts)} active` : `${formatNumber(c.pendingContracts)} invitation${c.pendingContracts === 1 ? "" : "s"}`;
-}
-
 export function ClientsView() {
   const { user } = useSession();
+  const now = useNow();
   const all = useClientRows();
   const needsYou = useMilestoneRows({ tab: "needs_you" });
+  const colorOf = usePersonColor();
   const [filter, setFilter] = useState<Filter>("all");
   const [search, setSearch] = useState("");
-  const [view, setView] = useState<UView>("table");
   const { open } = useNewContract();
 
   const nextFor = useMemo(() => {
@@ -95,11 +95,11 @@ export function ClientsView() {
       title="Clients"
     >
       <KpiStrip
+        className="grid-cols-3 max-tablet:grid-cols-3"
         items={[
-          { label: "Clients", value: formatNumber(counts.all) },
-          { label: "In escrow", value: <Money amount={escrow} /> },
-          { label: "Released", value: <Money amount={released} /> },
-          { label: "Your move", value: formatNumber(counts.mine), tone: counts.mine ? "blue" : "ink" },
+          { label: "Locked", value: <Money amount={escrow} compact /> },
+          { label: "Paid", value: <Money amount={released} compact /> },
+          { label: "Your turn", value: formatNumber(counts.mine), tone: counts.mine ? "blue" : "ink" },
         ]}
       />
 
@@ -110,7 +110,7 @@ export function ClientsView() {
           items={(
             [
               { value: "all", label: "All", count: counts.all },
-              { value: "mine", label: "Your move", count: counts.mine },
+              { value: "mine", label: "Your turn", count: counts.mine },
               { value: "waiting", label: "Waiting", count: counts.waiting },
               { value: "export", label: "Abroad", count: counts.export },
               { value: "domestic", label: "Pakistan", count: counts.domestic },
@@ -120,119 +120,42 @@ export function ClientsView() {
           onValueChange={setFilter}
           value={filter}
         />
-        <div className="mb-1.5 flex items-center gap-2 max-tablet:w-full">
-          <USearch className="w-60 max-tablet:min-w-0 max-tablet:flex-1" label="Search clients" onChange={setSearch} placeholder="Search clients" value={search} />
-          <UViewSwitch onChange={setView} value={view} />
-        </div>
+        <USearch className="mb-1.5 w-60 max-tablet:w-full" label="Search clients" onChange={setSearch} placeholder="Search clients" value={search} />
       </div>
 
       <div aria-labelledby={`cl-${filter}`} role="tabpanel">
-        {view === "cards" ? (
-          rows.length === 0 ? (
-            <div className="rounded-[16px] border border-(--u-line) bg-(--u-card)">
-              <UEmpty sub="Try another name, city or filter." title="No clients match" />
-            </div>
-          ) : (
-            <UCardGrid label="Clients">
-              {rows.map((c) => {
-                const next = nextFor.get(c.user.id);
-                const verb = next ? rowVerb(next.nextStep) : null;
-                return (
-                  <UPersonCard
-                    action={next && verb ? { href: next.href, label: verb, ariaLabel: `${verb}: ${next.milestone.title}` } : { href: c.href, label: "Open", quiet: true, ariaLabel: `Open ${c.user.name}` }}
-                    figures={[
-                      { label: "In escrow", value: <Money amount={c.inEscrow} /> },
-                      { label: "Released", value: <Money amount={c.released} /> },
-                    ]}
-                    href={c.href}
-                    key={c.user.id}
-                    status={
-                      <span title={c.health.hint}>
-                        <DotText tone={HEALTH_DOT[c.health.key]}>{c.health.label}</DotText>
-                      </span>
-                    }
-                    sub={`${COUNTRIES[c.user.country]?.name ?? c.user.country} · ${contractsLine(c)}`}
-                    user={c.user}
-                  />
-                );
-              })}
-            </UCardGrid>
-          )
+        {rows.length === 0 ? (
+          <div className={U_CARD}>
+            <UEmpty sub="Try another name, city or filter." title="No clients match" />
+          </div>
         ) : (
-        <UTable label="Clients">
-          <thead>
-            <tr>
-              <UTh className="w-[26%] @max-[540px]:w-auto">Client</UTh>
-              <UTh className="w-[17%]" hide="narrow">
-                Country
-              </UTh>
-              <UTh className="w-[13%]" hide="narrow">
-                Contracts
-              </UTh>
-              <UTh align="right" className="w-[14%]" hide="phone">
-                In escrow
-              </UTh>
-              <UTh align="right" className="w-[14%] @max-[540px]:w-[112px]">
-                Released
-              </UTh>
-              <UTh className="w-[16%]" hide="phone">
-                Status
-              </UTh>
-              <UTh className="w-[124px]">
-                <span className="sr-only">Next step</span>
-              </UTh>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.length === 0 ? (
-              <tr>
-                <td colSpan={7}>
-                  <UEmpty sub="Try another name, city or filter." title="No clients match" />
-                </td>
-              </tr>
-            ) : (
-              rows.map((c) => {
-                const next = nextFor.get(c.user.id);
-                const verb = next ? rowVerb(next.nextStep) : null;
-                const type = c.incomeTypes[0];
-                return (
-                  <UTr href={c.href} key={c.user.id}>
-                    <UTd>
-                      <UPerson href={c.href} sub={c.user.contact?.name ?? c.user.email} user={c.user} />
-                    </UTd>
-                    <UTd hide="narrow">
-                      <UTwoLine
-                        main={COUNTRIES[c.user.country]?.name ?? c.user.country}
-                        sub={type ? `${INCOME_TYPE_LABEL[type]} · ${formatRate(TAX_RATES[type].reduce((s, l) => s + l.rate, 0))}` : undefined}
-                      />
-                    </UTd>
-                    <UTd hide="narrow">
-                      <UTwoLine main={contractsLine(c)} sub={`${formatNumber(c.milestones)} milestones`} />
-                    </UTd>
-                    <UTd align="right" hide="phone">
-                      <Money amount={c.inEscrow} className={c.inEscrow ? "" : "text-(--u-muted)"} />
-                    </UTd>
-                    <UTd align="right">
-                      <Money amount={c.released} className="font-medium" />
-                    </UTd>
-                    <UTd hide="phone">
-                      <span title={c.health.hint}>
-                        <DotText tone={HEALTH_DOT[c.health.key]}>{c.health.label}</DotText>
-                      </span>
-                    </UTd>
-                    <UTd>
-                      {next && verb ? (
-                        <URowAction ariaLabel={`${verb}: ${next.milestone.title}`} href={next.href} label={verb} />
-                      ) : (
-                        <URowAction ariaLabel={`Open ${c.user.name}`} href={c.href} label="Open" quiet />
-                      )}
-                    </UTd>
-                  </UTr>
-                );
-              })
-            )}
-          </tbody>
-        </UTable>
+          <PeopleGrid label="Clients">
+            {rows.map((c, i) => {
+              const next = nextFor.get(c.user.id);
+              const verb = next ? rowVerb(next.nextStep) : null;
+              const { paid, total, share } = paidShare(c);
+              const status = HEALTH_SHORT[c.health.key];
+              return (
+                <PersonCard
+                  action={next && verb ? { href: next.href, label: verb, ariaLabel: `${verb}: ${next.milestone.title}` } : null}
+                  color={colorOf(c.user.id)}
+                  figures={[
+                    { label: "Locked", value: <Money amount={c.inEscrow} compact />, tone: c.inEscrow ? "ink" : "muted" },
+                    { label: "Paid", value: <Money amount={c.released} compact />, tone: c.released ? "ink" : "muted" },
+                    { label: "Status", value: <span title={c.health.hint}>{status.text}</span>, tone: status.tone },
+                  ]}
+                  href={c.href}
+                  index={i}
+                  key={c.user.id}
+                  line={personLine(c.user, c.contracts[0]?.workType ?? c.user.hiresFor?.[0])}
+                  quiet={`Active ${formatRelative(c.lastActivity, now)}`}
+                  ringLabel={paidLabel(paid, total)}
+                  share={share}
+                  user={c.user}
+                />
+              );
+            })}
+          </PeopleGrid>
         )}
       </div>
     </Page>

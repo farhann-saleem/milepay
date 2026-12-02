@@ -45,7 +45,7 @@ export function StatusText({
   const { Icon, tone, hint } = STATUS[key];
   const text = label ?? STATUS[key].label + (disputed && showState ? ` · ${STATUS[state].label}` : "");
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-[13px] leading-5 font-medium whitespace-nowrap", tone, className)} title={hint}>
+    <span className={cn("inline-flex items-center gap-1.5 [baseline-source:last] text-[13px] leading-5 font-medium whitespace-nowrap", tone, className)} title={hint}>
       <Icon className="size-3.5 shrink-0" strokeWidth={2.25} />
       {text}
     </span>

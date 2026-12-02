@@ -136,12 +136,12 @@ const USERS: SeedUser[] = [
     blurb: "Photographer · Islamabad · solo · PSEB registered",
   },
   // ---- clients ----
-  { id: "nm", platforms: ["linkedin", "youtube"], name: "Northwind Media", email: "ops@northwind.example", role: "client", country: "US", city: "New York", hiresFor: ["video", "designer"], contact: { name: "Sara Collins", title: "Head of production", avatar: "/milepay/avatars/sara-northwind.webp" }, blurb: "YouTube network · USA · export" },
+  { id: "nm", platforms: ["linkedin", "youtube"], name: "Northwind Media", email: "ops@northwind.example", role: "client", country: "US", city: "New York", hiresFor: ["video", "designer", "developer", "writer"], contact: { name: "Sara Collins", title: "Head of production", avatar: "/milepay/avatars/sara-northwind.webp" }, blurb: "YouTube network · USA · export" },
   { id: "ls", platforms: ["linkedin", "x"], name: "Lumen Studios", email: "team@lumen.example", role: "client", country: "GB", city: "London", hiresFor: ["video", "designer", "writer"], contact: { name: "James Hart", title: "Producer", avatar: "/milepay/avatars/james-lumen.webp" }, blurb: "Podcast studio · UK · export" },
   { id: "kt", platforms: ["instagram", "whatsapp"], name: "Karachi Threads", email: "hello@karachithreads.example", role: "client", country: "PK", city: "Karachi", hiresFor: ["video", "designer", "marketer", "photographer"], contact: { name: "Zara Malik", title: "Brand manager", avatar: "/milepay/avatars/zara-karachi-threads.webp" }, blurb: "Clothing brand · Pakistan · domestic" },
   { id: "bm", platforms: ["youtube", "linkedin"], name: "Brightside Media", email: "daniel@brightside.example", role: "client", country: "CA", city: "Toronto", hiresFor: ["video", "developer", "marketer"], contact: { name: "Daniel Brooks", title: "Head of content", avatar: "/milepay/avatars/daniel.webp" }, blurb: "Creator network · Canada · export" },
-  { id: "fr", platforms: ["linkedin", "whatsapp"], name: "Falcon Ridge Properties", email: "projects@falconridge.example", role: "client", country: "AE", city: "Dubai", hiresFor: ["designer", "developer", "photographer"], contact: { name: "Omar Haddad", title: "Digital lead", avatar: "/milepay/avatars/omar.webp" }, blurb: "Real estate · UAE · export" },
-  { id: "nl", platforms: ["linkedin", "github"], name: "Nordlicht Software", email: "dev@nordlicht.example", role: "client", country: "DE", city: "Berlin", hiresFor: ["developer"], contact: { name: "Lena Vogel", title: "Engineering manager", avatar: "/milepay/avatars/lena.webp" }, blurb: "SaaS company · Germany · export" },
+  { id: "fr", platforms: ["linkedin", "whatsapp"], name: "Falcon Ridge Properties", email: "projects@falconridge.example", role: "client", country: "AE", city: "Dubai", hiresFor: ["video", "designer", "developer", "photographer"], contact: { name: "Omar Haddad", title: "Digital lead", avatar: "/milepay/avatars/omar.webp" }, blurb: "Real estate · UAE · export" },
+  { id: "nl", platforms: ["linkedin", "github"], name: "Nordlicht Software", email: "dev@nordlicht.example", role: "client", country: "DE", city: "Berlin", hiresFor: ["developer", "designer", "writer"], contact: { name: "Lena Vogel", title: "Engineering manager", avatar: "/milepay/avatars/lena.webp" }, blurb: "SaaS company · Germany · export" },
   { id: "cc", platforms: ["instagram", "whatsapp"], name: "Chai Collective", email: "team@chaicollective.example", role: "client", country: "PK", city: "Lahore", hiresFor: ["designer", "developer", "writer"], contact: { name: "Fatima Noor", title: "Operations", avatar: "/milepay/avatars/fatima.webp" }, blurb: "Café chain · Pakistan · domestic" },
 ];
 
@@ -164,20 +164,25 @@ const CONTRACTS: SeedContract[] = [
   { id: "c39", no: "0039", client: "ls", freelancer: "es", country: "GB", workType: "video", revisions: 2, title: "Podcast season 3", createdBy: "es" },
   { id: "c45", no: "0045", client: "kt", freelancer: "es", country: "PK", workType: "video", revisions: 1, title: "Brand film", createdBy: "es" },
   { id: "c50", no: "0050", client: "bm", freelancer: "es", country: "CA", workType: "video", revisions: 2, title: "Channel relaunch edits", createdBy: "bm", status: "pending" },
-  { id: "c31", no: "0031", client: "nm", freelancer: "es", country: "US", workType: "video", revisions: 2, title: "Channel launch", createdBy: "es" },
-  { id: "c34", no: "0034", client: "ls", freelancer: "es", country: "GB", workType: "video", revisions: 2, title: "Podcast season 2", createdBy: "es" },
+  { id: "c31", no: "0031", client: "fr", freelancer: "es", country: "AE", workType: "video", revisions: 2, title: "Property video tours", createdBy: "es" },
+  { id: "c34", no: "0034", client: "bm", freelancer: "es", country: "CA", workType: "video", revisions: 2, title: "Creator podcast edits", createdBy: "es" },
   { id: "c36", no: "0036", client: "kt", freelancer: "es", country: "PK", workType: "video", revisions: 1, title: "Eid campaign film", createdBy: "kt" },
   // Ayesha Khan (design)
+  { id: "c80", no: "0040", client: "nm", freelancer: "ak", country: "US", workType: "designer", revisions: 2, title: "Channel and app design", createdBy: "nm" },
+  { id: "c83", no: "0029", client: "nl", freelancer: "ak", country: "DE", workType: "designer", revisions: 2, title: "Booking app UI refresh", createdBy: "ak" },
   { id: "c21", no: "0021", client: "ls", freelancer: "ak", country: "GB", workType: "designer", revisions: 2, title: "Brand identity refresh", createdBy: "ak" },
   { id: "c24", no: "0024", client: "fr", freelancer: "ak", country: "AE", workType: "designer", revisions: 2, title: "Property app UI", createdBy: "fr" },
   { id: "c26", no: "0026", client: "kt", freelancer: "ak", country: "PK", workType: "designer", revisions: 1, title: "Lookbook design", createdBy: "ak" },
   { id: "c28", no: "0028", client: "cc", freelancer: "ak", country: "PK", workType: "designer", revisions: 2, title: "Menu and packaging", createdBy: "ak" },
   // Bilal Ahmed (development, not PSEB registered)
+  { id: "c81", no: "0043", client: "nm", freelancer: "ba", country: "US", workType: "developer", revisions: 2, title: "Viewer app backend", createdBy: "ba" },
   { id: "c61", no: "0046", client: "nl", freelancer: "ba", country: "DE", workType: "developer", revisions: 2, title: "Booking dashboard", createdBy: "nl" },
   { id: "c58", no: "0038", client: "bm", freelancer: "ba", country: "CA", workType: "developer", revisions: 1, title: "Creator portal", createdBy: "ba" },
   { id: "c55", no: "0035", client: "cc", freelancer: "ba", country: "PK", workType: "developer", revisions: 2, title: "Ordering website", createdBy: "ba" },
   { id: "c63", no: "0049", client: "fr", freelancer: "ba", country: "AE", workType: "developer", revisions: 2, title: "Tenant portal", createdBy: "ba", status: "pending" },
   // Hira Siddiqui (writing and translation)
+  { id: "c82", no: "0048", client: "nm", freelancer: "hs", country: "US", workType: "writer", revisions: 2, title: "Documentary scripts", createdBy: "hs" },
+  { id: "c84", no: "0032", client: "nl", freelancer: "hs", country: "DE", workType: "writer", revisions: 1, title: "Help centre content", createdBy: "nl" },
   { id: "c71", no: "0041", client: "ls", freelancer: "hs", country: "GB", workType: "writer", revisions: 2, title: "Studio website copy", createdBy: "hs" },
   { id: "c72", no: "0033", client: "cc", freelancer: "hs", country: "PK", workType: "writer", revisions: 1, title: "Menu and brand story in English and Urdu", createdBy: "cc" },
   // Faisal Qureshi (marketing)
@@ -207,15 +212,19 @@ const MILESTONES: SeedMilestone[] = [
   ["m9", "c50", 1, "Intro + channel trailer", 90_000, "2026-12-14"],
   ["m10", "c50", 2, "4 long edits", 240_000, "2027-01-10"],
   // EditSide history
-  ["m40", "c31", 1, "Channel intro", 60_000, "2026-06-20"],
-  ["m41", "c31", 2, "Episodes 1 to 4", 160_000, "2026-07-18"],
-  ["m42", "c31", 3, "Episodes 5 to 8", 160_000, "2026-08-22"],
+  ["m40", "c31", 1, "Villa tour film", 60_000, "2026-06-20"],
+  ["m41", "c31", 2, "Tower tour films 1 to 4", 160_000, "2026-07-18"],
+  ["m42", "c31", 3, "Tower tour films 5 to 8", 160_000, "2026-08-22"],
   ["m43", "c34", 1, "Podcast edit, ep. 1 to 4", 120_000, "2026-08-05"],
   ["m44", "c34", 2, "Podcast edit, ep. 5 to 8", 120_000, "2026-09-09"],
   ["m45", "c34", 3, "Podcast edit, ep. 9 to 12", 120_000, "2026-10-07"],
   ["m46", "c36", 1, "Campaign film", 90_000, "2026-09-25"],
   ["m47", "c36", 2, "Cutdowns (3)", 40_000, "2026-10-14"],
   // Ayesha
+  ["m80", "c80", 1, "Channel art and thumbnail templates", 60_000, "2026-10-24"],
+  ["m81", "c80", 2, "App onboarding screens", 85_000, "2026-12-11"],
+  ["m86", "c83", 1, "UX audit and wireframes", 90_000, "2026-09-20"],
+  ["m87", "c83", 2, "High fidelity screens", 140_000, "2026-12-14"],
   ["m11", "c21", 1, "Logo system", 90_000, "2026-07-10"],
   ["m12", "c21", 2, "Brand guidelines", 70_000, "2026-08-14"],
   ["m13", "c21", 3, "Social media templates", 60_000, "2026-11-28"],
@@ -228,6 +237,8 @@ const MILESTONES: SeedMilestone[] = [
   ["m21", "c28", 2, "Packaging set", 85_000, "2026-08-28"],
   ["m22", "c28", 3, "Shop signage", 35_000, "2026-11-08"],
   // Bilal
+  ["m82", "c81", 1, "Viewer analytics API", 140_000, "2026-11-06"],
+  ["m83", "c81", 2, "Checkout API and tests", 120_000, "2026-12-19"],
   ["m35", "c61", 1, "Discovery and tech plan", 80_000, "2026-08-30"],
   ["m23", "c61", 2, "API integration", 220_000, "2026-09-30"],
   ["m24", "c61", 3, "Admin panel", 260_000, "2026-11-30"],
@@ -241,6 +252,10 @@ const MILESTONES: SeedMilestone[] = [
   ["m32", "c63", 1, "Tenant portal MVP", 280_000, "2027-01-05"],
   ["m33", "c63", 2, "Maintenance requests", 140_000, "2027-01-25"],
   // Hira
+  ["m84", "c82", 1, "Episode 1 script", 50_000, "2026-11-10"],
+  ["m85", "c82", 2, "Episodes 2 and 3 scripts", 80_000, "2026-12-09"],
+  ["m88", "c84", 1, "20 help centre articles", 70_000, "2026-10-30"],
+  ["m89", "c84", 2, "API guides", 55_000, "2026-12-18"],
   ["m71", "c71", 1, "Homepage and about copy", 60_000, "2026-10-20"],
   ["m72", "c71", 2, "Three case study articles", 75_000, "2026-12-04"],
   ["m73", "c72", 1, "Menu and brand story", 45_000, "2026-09-15"],
@@ -299,7 +314,7 @@ const LIVES: Record<string, Life> = {
     revs: [["2026-11-21T10:00", "Cut the long pause at 12:40."]],
     released: "2026-11-24T12:00",
   },
-  m4: { created: "2026-11-25T09:00", funded: "2026-11-27T10:00" },
+  m4: { created: "2026-11-25T09:00", funded: "2026-11-30T16:00" },
   m8: { created: "2026-11-29T11:00" },
   m9: { created: "2026-11-30T15:00" },
   m10: { created: "2026-11-30T15:00:01" },
@@ -309,7 +324,7 @@ const LIVES: Record<string, Life> = {
     created: "2026-06-02T09:02",
     funded: "2026-07-20T10:00",
     subs: ["2026-08-16T15:00", "2026-08-20T15:00"],
-    revs: [["2026-08-18T09:00", "Episode 7 needs the sponsor read moved up."]],
+    revs: [["2026-08-18T09:00", "Film 7 needs the floor plan shown earlier."]],
     released: "2026-08-22T11:00",
   },
   m43: { created: "2026-07-14T09:00", funded: "2026-07-15T10:00", subs: ["2026-08-03T15:00"], released: "2026-08-05T11:00" },
@@ -318,6 +333,10 @@ const LIVES: Record<string, Life> = {
   m46: { created: "2026-09-02T09:00", funded: "2026-09-03T10:00", subs: ["2026-09-22T15:00"], released: "2026-09-25T11:00" },
   m47: { created: "2026-09-02T09:01", funded: "2026-09-26T10:00", subs: ["2026-10-12T15:00"], released: "2026-10-14T11:00" },
   // ---- Ayesha ----
+  m80: { created: "2026-10-02T09:00", funded: "2026-10-03T10:00", subs: ["2026-10-22T15:00"], released: "2026-10-24T11:00" },
+  m81: { created: "2026-10-02T09:01", funded: "2026-11-30T11:30" },
+  m86: { created: "2026-08-24T09:00", funded: "2026-08-25T10:00", subs: ["2026-09-17T15:00"], released: "2026-09-20T11:00" },
+  m87: { created: "2026-08-24T09:01", funded: "2026-11-24T10:00" },
   m11: { created: "2026-06-15T09:00", funded: "2026-06-16T10:00", subs: ["2026-07-08T15:00"], released: "2026-07-10T11:00" },
   m12: {
     created: "2026-06-15T09:01",
@@ -341,6 +360,8 @@ const LIVES: Record<string, Life> = {
   m21: { created: "2026-06-05T09:01", funded: "2026-07-28T10:00", subs: ["2026-08-26T15:00"], released: "2026-08-28T11:00" },
   m22: { created: "2026-10-20T09:00", funded: "2026-10-21T10:00", subs: ["2026-11-06T15:00"], released: "2026-11-08T11:00" },
   // ---- Bilal ----
+  m82: { created: "2026-10-06T09:00", funded: "2026-10-07T10:00", subs: ["2026-11-04T15:00"], released: "2026-11-06T11:00" },
+  m83: { created: "2026-11-30T18:00" },
   m35: { created: "2026-08-10T09:00", funded: "2026-08-11T10:00", subs: ["2026-08-28T15:00"], released: "2026-08-30T11:00" },
   m23: { created: "2026-08-10T09:01", funded: "2026-09-01T10:00", subs: ["2026-09-27T15:00"], released: "2026-09-30T11:00" },
   m24: {
@@ -363,6 +384,15 @@ const LIVES: Record<string, Life> = {
   m32: { created: "2026-11-30T13:00" },
   m33: { created: "2026-11-30T13:00:01" },
   // ---- Hira ----
+  m84: { created: "2026-10-20T09:00", funded: "2026-10-21T10:00", subs: ["2026-11-08T15:00"], released: "2026-11-10T11:00" },
+  m85: {
+    created: "2026-10-20T09:01",
+    funded: "2026-11-11T10:00",
+    subs: ["2026-11-26T15:00", "2026-12-01T07:00"],
+    revs: [["2026-11-27T10:00", "Add a source for every claim in act two."]],
+  },
+  m88: { created: "2026-09-25T09:00", funded: "2026-09-26T10:00", subs: ["2026-10-27T15:00"], released: "2026-10-30T11:00" },
+  m89: { created: "2026-11-29T10:00" },
   m71: { created: "2026-09-28T09:00", funded: "2026-09-29T10:00", subs: ["2026-10-17T15:00"], released: "2026-10-20T11:00" },
   m72: {
     created: "2026-09-28T09:01",

@@ -1,10 +1,9 @@
-// Footer content for MilePay. Layout and column structure follow cal.com's footer.
+// Footer content for MilePay. Column structure follows cal.com's footer; the layout is 8x.life's.
 import type { ComponentType, SVGProps } from "react";
 import { Gauge, LockKeyhole, ReceiptText, Route, ScrollText, Stamp } from "./icons";
 
-export const TAGLINE =
-  "The client locks the money. The freelancer does the work. The client approves, and the freelancer gets paid.";
-export const MISSION = "Milestone escrow and a tax ledger for Pakistan's freelancers and small agencies.";
+/** Short footer line (8x.life style); the full "client locks the money" statement lights up on the page. */
+export const TAGLINE = "Where every milestone gets paid on time.";
 export const COPYRIGHT = "© 2026 MilePay · IntraTech 3.0 prototype.";
 export const DISCLAIMER = "“Funded” means recorded in the escrow ledger. No real money moves in this prototype.";
 
