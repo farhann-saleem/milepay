@@ -465,6 +465,9 @@ export function runApi(
     const sent = (b.deliverable ?? null) as Partial<Deliverable> | null;
     const base = defaultDeliverable(c.workType, m.version, m.title);
     m.deliverable = sent && sent.kind === c.workType ? ({ ...base, ...sent } as Deliverable) : base;
+    const link = String(m.deliverable.link ?? "").trim().slice(0, 500);
+    if (/^https?:\/\/[^\s.]+\.[^\s]+$/i.test(link)) m.deliverable.link = link;
+    else delete m.deliverable.link;
     append(db, m.id, "submitted", s.user, 0, { file: deliverableLabel(m.deliverable), version: m.version }, m.submittedAt);
   }
   if (action === "approve") {

@@ -21,28 +21,34 @@ const FIELDS: Record<WorkType, FieldSpec[]> = {
     { key: "branch", label: "Branch", placeholder: "release/v1" },
     { key: "stagingUrl", label: "Staging URL", type: "url", hint: "The client sees it behind a “MilePay · not approved yet” banner." },
     { key: "notes", label: "Release notes", area: true, optional: true },
+    { key: "link", label: "Link to the work", type: "url", optional: true, placeholder: "https://drive.google.com/…", hint: "Google Drive, Dropbox, YouTube (unlisted), Frame.io, Figma… The client gets this link only after the money is released." },
   ],
   designer: [
     { key: "file", label: "Figma file", placeholder: "brand_refresh.fig" },
     { key: "exports", label: "Exports", area: true, type: "list", hint: "One file per line. The client sees small watermarked copies." },
+    { key: "link", label: "Link to the work", type: "url", optional: true, placeholder: "https://drive.google.com/…", hint: "Google Drive, Dropbox, YouTube (unlisted), Frame.io, Figma… The client gets this link only after the money is released." },
   ],
   writer: [
     { key: "document", label: "Document", placeholder: "article_v1.docx" },
     { key: "words", label: "Word count", type: "number" },
     { key: "excerpt", label: "Opening paragraph", area: true, optional: true, hint: "Readable in the preview; the rest is blurred until release." },
+    { key: "link", label: "Link to the work", type: "url", optional: true, placeholder: "https://drive.google.com/…", hint: "Google Drive, Dropbox, YouTube (unlisted), Frame.io, Figma… The client gets this link only after the money is released." },
   ],
   video: [
     { key: "file", label: "Video file", placeholder: "final_cut_v3.mp4" },
     { key: "duration", label: "Duration", type: "duration", placeholder: "04:12", hint: "mm:ss. The client gets a watermarked preview player." },
+    { key: "link", label: "Link to the work", type: "url", optional: true, placeholder: "https://drive.google.com/…", hint: "Google Drive, Dropbox, YouTube (unlisted), Frame.io, Figma… The client gets this link only after the money is released." },
   ],
   marketer: [
     { key: "report", label: "Campaign report", placeholder: "campaign_report.pdf" },
     { key: "creatives", label: "Creatives", area: true, type: "list", hint: "One file per line." },
     { key: "summary", label: "Summary for the client", area: true, hint: "The client sees this summary; the full report unlocks on release." },
+    { key: "link", label: "Link to the work", type: "url", optional: true, placeholder: "https://drive.google.com/…", hint: "Google Drive, Dropbox, YouTube (unlisted), Frame.io, Figma… The client gets this link only after the money is released." },
   ],
   photographer: [
     { key: "gallery", label: "Gallery name" },
     { key: "photos", label: "Number of photos", type: "number", hint: "The client sees a small watermarked preview of the gallery." },
+    { key: "link", label: "Link to the work", type: "url", optional: true, placeholder: "https://drive.google.com/…", hint: "Google Drive, Dropbox, YouTube (unlisted), Frame.io, Figma… The client gets this link only after the money is released." },
   ],
 };
 
@@ -74,6 +80,12 @@ function validate(kind: WorkType, v: Values): Record<string, string> {
 }
 
 function toDeliverable(kind: WorkType, v: Values): Deliverable {
+  const link = (v.link ?? "").trim();
+  const d = toDeliverableFields(kind, v);
+  return link ? { ...d, link } : d;
+}
+
+function toDeliverableFields(kind: WorkType, v: Values): Deliverable {
   const s = (k: string) => (v[k] ?? "").trim();
   const list = (k: string) => s(k).split("\n").map((x) => x.trim()).filter(Boolean).slice(0, 12);
   switch (kind) {

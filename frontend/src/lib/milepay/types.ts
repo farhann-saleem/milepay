@@ -104,13 +104,17 @@ export interface Contract {
 }
 
 /** What was submitted for a milestone, by work type (see WORK_TYPES for the preview rules). */
-export type Deliverable =
+export type Deliverable = (
   | { kind: "developer"; repo: string; branch: string; stagingUrl: string; notes: string }
   | { kind: "designer"; file: string; exports: string[] }
   | { kind: "writer"; document: string; words: number; excerpt: string }
   | { kind: "video"; file: string; duration: string }
   | { kind: "marketer"; report: string; creatives: string[]; summary: string }
-  | { kind: "photographer"; gallery: string; photos: number };
+  | { kind: "photographer"; gallery: string; photos: number }
+) & {
+  /** Optional link to the real work (Drive, Dropbox, YouTube unlisted, Figma…). The client gets it only after release. */
+  link?: string;
+};
 
 export interface Milestone {
   id: string;

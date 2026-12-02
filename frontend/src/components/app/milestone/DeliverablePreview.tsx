@@ -158,6 +158,35 @@ function Originals({ d, item, locked }: { d: MilestoneDetail; item: Deliverable;
     }
   })();
 
+  const link = item.link && /^https?:\/\//i.test(item.link) ? item.link : null;
+  const linkRow = link ? (
+    <a
+      className="flex min-w-0 items-center gap-3 rounded-[12px] border border-(--u-line) bg-(--u-plate) px-3 py-2.5 text-[14px] leading-5 text-hp-ink no-underline hover:bg-(--u-hover)"
+      href={link}
+      rel="noopener noreferrer nofollow"
+      target="_blank"
+    >
+      <UnlockIcon className="size-4 shrink-0 text-success-foreground" />
+      <span className="min-w-0 flex-1">
+        <span className="block font-medium">Link to the work</span>
+        <span className="block truncate text-[13px] text-hp-muted">{link}</span>
+      </span>
+      <span className="shrink-0 text-[13px] font-medium">Open</span>
+    </a>
+  ) : null;
+
+  // Freelancer's own view while the money is still locked: their link, and who can't see it yet.
+  if (locked && d.side === "freelancer" && link)
+    return (
+      <p className="m-0 flex min-w-0 items-start gap-2 rounded-[12px] border border-(--u-line) bg-(--u-plate) px-3 py-2.5 text-[13px] leading-5 text-hp-body">
+        <LockIcon className="mt-0.5 size-3.5 shrink-0 text-hp-ink" strokeWidth={2.25} />
+        <span className="min-w-0">
+          <span className="font-medium text-hp-ink">Your link</span> is hidden from {client} until release:{" "}
+          <a className="break-all text-hp-ink underline" href={link} rel="noopener noreferrer nofollow" target="_blank">{link}</a>
+        </span>
+      </p>
+    );
+
   // The video player already says "Downloads unlock on release."
   if (locked && item.kind === "video") return null;
   if (locked)
@@ -172,6 +201,7 @@ function Originals({ d, item, locked }: { d: MilestoneDetail; item: Deliverable;
 
   return (
     <div className="grid gap-2 animate-in fade-in duration-500 motion-reduce:animate-none">
+      {linkRow}
       <ul className="m-0 grid list-none gap-0 p-0">
         {files.map((f) => (
           <li className="flex min-w-0 items-center gap-3 border-b border-(--u-line) py-2.5 last:border-b-0" key={f.name}>

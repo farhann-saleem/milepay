@@ -118,7 +118,15 @@ function visibleTo(db: MilePayDB, me: User | null): MilePayDB {
   for (const c of contracts) for (const id of [c.client, c.freelancer]) if (db.users[id]) out.users[id] = db.users[id]!;
   out.users[me.id] = db.users[me.id]!;
   out.contracts = contracts;
-  out.milestones = milestones;
+  // The work link is the deliverable itself: the client only gets it once the money is released.
+  out.milestones = milestones.map((m) => {
+    const c = contracts.find((x) => x.id === m.contract);
+    if (m.deliverable?.link && c?.client === me.id && m.state !== "released") {
+      const { link: _hidden, ...rest } = m.deliverable;
+      return { ...m, deliverable: rest as typeof m.deliverable };
+    }
+    return m;
+  });
   out.changeRequests = db.changeRequests.filter((x) => mids.has(x.milestone));
   out.taxRecords = db.taxRecords.filter((x) => mids.has(x.milestone));
   out.ledger = db.ledger.filter((e) => mids.has(e.milestone));
