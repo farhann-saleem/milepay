@@ -12,8 +12,8 @@ export const features = [
 export const agencyPlan = {
   name: "Agency plan",
   description: "For small agencies with a team",
-  monthly: "PKR 7,900",
-  yearly: "PKR 6,300",
+  monthly: "$29",
+  yearly: "$23",
   seats: 5,
   /** Seats shown as taken in the example workspace. */
   seatsInUse: 3,

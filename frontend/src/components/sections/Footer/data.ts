@@ -20,7 +20,7 @@ export const LINKS = {
   milestone: "/signin?next=/milestones/m2",
   ledger: "/signin?next=/ledger",
   architecture: "/architecture",
-  pricing: "/#agencies",
+  pricing: "/pricing",
   faq: "/#faq",
   tax: "/#tax",
   how: "/#how-it-works",

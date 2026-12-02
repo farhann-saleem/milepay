@@ -35,7 +35,7 @@ export const demoLinks = {
   dashboard: "/dashboard",
   /** Logo menu's "Open the prototype": the app's sign-in. */
   prototype: "/signin",
-  pricing: "/#agencies",
+  pricing: "/pricing",
   faq: "/#faq",
   how: "/#how-it-works",
   architecture: "/architecture",
