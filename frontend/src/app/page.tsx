@@ -8,7 +8,7 @@ import { Product } from "@/components/sections/Product";
 import { Apps } from "@/components/sections/Apps";
 import { Agents } from "@/components/sections/Agents";
 import { Customers } from "@/components/sections/Customers";
-import { Team } from "@/components/sections/Team";
+// import { Team } from "@/components/sections/Team"; // hidden for now
 import { Events } from "@/components/sections/Events";
 import { Discover } from "@/components/sections/Discover";
 import { Enterprise } from "@/components/sections/Enterprise";
@@ -38,7 +38,7 @@ export default function Home() {
           </SunriseScene>
           <PaperEdge className="relative z-[1] -mt-[72px] max-tablet:-mt-14" seed={8} side="top" />
           <Customers />
-          <Team />
+          {/* <Team /> */}
           <Events />
           <Discover />
           <Enterprise />
